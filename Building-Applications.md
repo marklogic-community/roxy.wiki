@@ -1,6 +1,6 @@
 Using Roxy to building applications means splitting your code along MVC lines. 
 ## Controllers (/src/controllers/)
-Controllers take user inputs, converts them into parameters to model functions. The controller also sends data to the view and can modify the default view or layout to use. Roxy provides controller helpers and request helpers. 
+Controllers take user inputs, converts them into parameters to model functions. The controller also sends data to the view and can modify the default view or layout to use. Roxy provides [controller helpers](https://github.com/marklogic/roxy/wiki/Controller-Helpers) and request helpers. 
 ## Models (/src/models/)
 In an XML-based, document-oriented database like MarkLogic, the in-memory data structures and the way the data are stored are basically the same, so the impedance mismatch isn't a problem. Here, your models encapsulate related functionality. These library modules will be very much like the ones you use in other applications; in fact, you may be able to reuse code from other projects by putting it here. 
 ## Views (/src/views/)
