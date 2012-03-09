@@ -73,8 +73,29 @@ Example
 After this function call, the "title" key will have "User Registration". Any previously set or added values will be overwritten. 
 ***
 ### ch:set-format($new-format as xs:string, $formats as xs:string*)
-TODO
+Tells Roxy which format to use when choosing a view. Typical formats are html, xml, json, and text. Note that Roxy uses a convention of specifying the format in the url: http://server:port/controller/view.format. Use ch:set-format() to override the supplied format or the default format that was set in src/app/config/config.xqy.
+
+The second parameter tells Roxy which formats you wish to override. So, if the requested format is html and you want to show json instead then you do the following. Note that if a format other than html is requested then Roxy will honor the requested format.
+
+    (: a user controller function... :)
+    declare function c:register() as item()*
+    {
+        (: use json when the user requests html :)
+        ch:set-format("json", "html"),
+        lib:something-useful()
+    };
+
+If you want to override for all formats then use the following function signature.
+
 ***
 ### ch:set-format($new-format as xs:string)
-TODO
+Like the other ch:set-format except it tells Roxy to use the supplied format in all cases.
+
+    (: a user controller function... :)
+    declare function c:register() as item()*
+    {
+        (: use json no matter what :)
+        ch:set-format("json"),
+        lib:something-useful()
+    };
 ***
