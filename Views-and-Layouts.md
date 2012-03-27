@@ -1,4 +1,5 @@
-# Layouts
+# Views and Layouts
+## Layouts
 A layout is that part of the presentation layer that stays basically the same across several pages of an application. This will commonly include the header and footer and may specify the layout of what's in between. Roxy comes with a few layouts to get you started, including application.html.xqy that mimics the layout you get from MarkLogic's App Builder. 
 ## Filling in a Layout
 The key part of filling in the layout is adding the page-specific view. The view and other information to be displayed is accessed through the view helper library, using the vh:get() function. Likewise, many applications use a different HTML title for each page. Here's how to customize the title:
@@ -17,5 +18,5 @@ The key part of filling in the layout is adding the page-specific view. The view
 
 Likewise, you can use this approach to populate a user login section or a sidebar. 
 
-# Views
+## Views
 TODO
