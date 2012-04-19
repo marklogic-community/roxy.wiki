@@ -7,11 +7,9 @@ build.properties has a set of values that are reasonable defaults, but there are
 ## Multiple Environments
 As you set up multiple environments, you will find there are differences between them. For each environment (local, dev, prod), you can create a separate properties file (local.properties, dev.properties, prod.properties). In these files, copy just the values you want to change. For instance, your prod environment almost certainly has a different password than your local instance, so copy the password attribute to prod.properties and set the correct value there. 
 ### Adding an environment
-Suppose local, dev, and prod aren't enough and you'd like to add more environments. Open up deploy/lib/ml.rb, search for this line:
+Suppose local, dev, and prod aren't enough and you'd like to add more environments. Open up deploy/build.properties and add this line:
 
-    environment = find_arg(['local', 'dev', 'prod'])
-
-... and add it to the list. (We're intending to move this to the properties files eventually.) 
+    environments=local,dev,prod,your-env-here
 
 ## Specific values
 The individual settings in the build.properties file have descriptive comments to clarify what those values are for. Note that you can use "${basedir}" and "${app-name}" in these values. basedir automatically refers to the directory in which the framework lives (parent of deploy, src). app-name is based on the app-name setting in the properties file, so you can use a setting to control other settings. For instance:
