@@ -9,5 +9,5 @@ Roxy Deployer can automatically create all your forests, databases, app servers,
 
 **Example of bootstrapping to your local box**
 <pre>
-> ml local boostrap
+> ml local bootstrap
 </pre>
