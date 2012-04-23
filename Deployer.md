@@ -72,17 +72,74 @@ The syntax is as follows:
 </pre>
 
 Both function and format are optional. If no view is provided Roxy will default to main. If no format is provided then Roxy will default to html.
-
 You can skip view creation by specifying format as none
 
+A controller will be created at $roxy/src/app/controllers/$controller.xqy
+A function matching the name your provided will be created inside of the controller file.
+A view to render the output in the provided format will be created in $roxy/src/app/views/$controller/$function.$format.xqy
+
 This command is non-destructive. If any of the specified pieces already exist they will be left alone.
+
+**Typical example**
+<pre>
+> ml create search/facets html
+
+creates:
+$roxy/src/app/controllers/search.xqy with a facets() function
+$roxy/src/app/views/users/facets.html.xqy
+</pre>
+
+**Using default format**
+<pre>
+> ml create search/facets
+
+creates:
+$roxy/src/app/controllers/search.xqy with a facets() function
+$roxy/src/app/views/users/facets.html.xqy
+</pre>
+
+**Using default function and format**
+<pre>
+> ml create search
+
+creates:
+$roxy/src/app/controllers/search.xqy with a main() function
+$roxy/src/app/views/users/main.html.xqy
+</pre>
 
 **Example with no view**
 <pre>
 > ml create search/main none
+
+creates:
+$roxy/src/app/controllers/search.xqy with a main function
 </pre>
 
 **Example of creating a json view**
 <pre>
 > ml create users/new json
+
+creates:
+$roxy/src/app/controllers/users.xqy with a new() function
+$roxy/src/app/views/users/new.json.xqy
+</pre>
+
+##Create a Model
+You can create a model with Roxy Deployer.
+
+The syntax is as follows:
+<pre>
+> ml create model name
+</pre>
+
+This command is non-destructive. If any of the specified pieces already exist they will be left alone.
+
+A model file will be created at $roxy/src/app/models/$name.xqy
+
+**Example**
+<pre>
+> ml create model users-lib
+
+creates:
+$roxy/src/app/models/user-lib.xqy
 </pre>
