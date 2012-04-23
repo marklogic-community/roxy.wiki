@@ -5,7 +5,7 @@ Roxy Deployer is a command line tool for scaffolding and deploying XQuery applic
 </pre>
 
 ##Bootstrap
-Roxy Deployer can automatically create all your forests, databases, app servers, users, and roles for you. You provide the settings via build.properties and (local|dev|prod).properties and the ml-config.xml file. Roxy deployer uses these values to create the necessary configuration on one or more servers.
+Roxy Deployer can automatically create all your forests, databases, app servers, users, and roles for you. You provide the settings via [property files](https://github.com/marklogic/roxy/wiki/Environment-properties). Roxy deployer uses these values to create the necessary configuration on one or more servers.
 
 **Example of bootstrapping to your local box**
 <pre>
