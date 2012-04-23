@@ -12,6 +12,14 @@ Roxy Deployer can automatically create all your forests, databases, app servers,
 > ml local bootstrap
 </pre>
 
+##Wipe
+You can "uninstall" your application from a MarkLogic server with Roxy Deployer. All traces of your application will be removed from the server.
+
+**Example of wiping your application from the dev box**
+<pre>
+> ml dev wipe
+</pre>
+
 ##Deploying source code
 You can deploy your XQuery modules to a MarkLogic modules database. By default, all files under $roxy/src are deployed except for test files. Test files are only deployed if you have a test environment configured and only for non-production environments.
 
@@ -42,4 +50,12 @@ You can remove all the data from your content database with a single command. Be
 **Example of wiping clean your content database**
 <pre>
 > ml local clean content
+</pre>
+
+##Unit Testing
+You can invoke your Roxy Unit Tests with the Deployer.
+
+**Example of invoking unit tests on your local ML instance**
+<pre>
+> ml local test
 </pre>
