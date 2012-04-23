@@ -20,6 +20,14 @@ You can deploy your XQuery modules to a MarkLogic modules database. By default, 
 > ml dev deploy modules
 </pre>
 
+##Erasing deployed source code
+You can remove all the code from your modules database with a single command. Be warned that this is potentially destructive in the wrong hands.
+
+**Example of wiping clean your modules database**
+<pre>
+> ml local clean modules
+</pre>
+
 ##Deploying content
 You can deploy content to your content database. By default, all files under $roxy/data are deployed.
 
@@ -28,3 +36,10 @@ You can deploy content to your content database. By default, all files under $ro
 > ml local deploy content
 </pre>
 
+##Erasing deployed content
+You can remove all the data from your content database with a single command. Be warned that this is potentially destructive in the wrong hands.
+
+**Example of wiping clean your content database**
+<pre>
+> ml local clean content
+</pre>
