@@ -21,7 +21,25 @@ The individual settings in the build.properties file have descriptive comments t
 This will result in a database called my-app-content. 
 
 ## Pipelines
-TODO
+Roxy Deployer can create your MarkLogic CPF pipeline configurations for you. You simply need to configure them in the $roxy/deploy/pipelines-config.xml file.
+
+To get started you need to create the xml file. Do so using Roxy Deployer:
+<pre>
+> ml initcpf
+</pre>
+
+Edit $roxy/deploy/pipelines-config.xml to your liking.
+
+Before you can install the CPF code made sure your application has been bootstrapped and your modules have been deployed:
+<pre>
+> ml local bootstrap
+> ml local deploy modules
+</pre>
+
+Now you can install your CPF
+<pre>
+> ml local deploy cpf
+</pre>
 
 ## ml-config.xml
 This file defines the details of the application servers, databases and forests. The format is very similar to the how MarkLogic defines its own configuration files, but with certain override values to bring in information from your .properties files. 
