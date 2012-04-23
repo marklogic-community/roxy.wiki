@@ -14,23 +14,23 @@ This section describes the quickest way to get started using Roxy.
 3. Modify deploy/build.properties with your application's settings.
 
   <pre>
-  \# Username to authenticate to ML
+  # Username to authenticate to ML
   user=your-ml-admin-username  
-  \# password for ML authentication
+  # password for ML authentication
   password=your-ml-admin-password  
-  \# the authentication type for the appserver (digest|basic|application-level)
+  # the authentication type for the appserver (digest|basic|application-level)
   authentication-method=application-level  
-  \# the default user to authenticate with. defaults to nobody
+  # the default user to authenticate with. defaults to nobody
   default-user=nobody  
-  \# the root path of your modules. Use this to override the modules db and use your filesystem location
+  # the root path of your modules. Use this to override the modules db and use your filesystem location
   modules-root=/the/path/to/your/files/on/the/filesystem  
-  \# either 'filesystem' or 'name of db'  
+  # either 'filesystem' or 'name of db'  
   app-modules-db=filesystem  
-  \# Specify the server(s) you wish to deploy to here. This tutorial assumes you are using localhost.
+  # Specify the server(s) you wish to deploy to here. This tutorial assumes you are using localhost.
   local-server=localhost
-  \#dev-server=
-  \#cert-server=
-  \#prod-server=
+  #dev-server=
+  #cert-server=
+  #prod-server=
   </pre>
   
 ### Configure MarkLogic Server
