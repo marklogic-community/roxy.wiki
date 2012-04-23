@@ -59,3 +59,30 @@ You can invoke your Roxy Unit Tests with the Deployer.
 <pre>
 > ml local test
 </pre>
+
+#Scaffolding
+The Roxy Deployer allows you to easily create code via a handful of scaffolding methods.
+
+##Create Controller and View
+You can create a controller and view with Roxy Deployer.
+
+The syntax is as follows:
+<pre>
+> ml create controller/function format
+</pre>
+
+Both function and format are optional. If no view is provided Roxy will default to main. If no format is provided then Roxy will default to html.
+
+You can skip view creation by specifying format as none
+
+This command is non-destructive. If any of the specified pieces already exist they will be left alone.
+
+**Example with no view**
+<pre>
+> ml create search/main none
+</pre>
+
+**Example of creating a json view**
+<pre>
+> ml create users/new json
+</pre>
