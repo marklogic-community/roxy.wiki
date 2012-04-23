@@ -11,3 +11,20 @@ Roxy Deployer can automatically create all your forests, databases, app servers,
 <pre>
 > ml local bootstrap
 </pre>
+
+##Deploying source code
+You can deploy your XQuery modules to a MarkLogic modules database. By default, all files under $roxy/src are deployed except for test files. Test files are only deployed if you have a test environment configured and only for non-production environments.
+
+**Example of deploying source code to your development box**
+<pre>
+> ml dev deploy modules
+</pre>
+
+##Deploying content
+You can deploy content to your content database. By default, all files under $roxy/data are deployed.
+
+**Example of deploying content to your local database**
+<pre>
+> ml local deploy content
+</pre>
+
