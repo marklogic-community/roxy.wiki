@@ -12,6 +12,8 @@ Roxy Deployer can automatically create all your forests, databases, app servers,
 > ml local bootstrap
 </pre>
 
+You can also [deploy to a cluster](https://github.com/marklogic/roxy/wiki/Deploying-to-a-Cluster).
+
 ##Wipe
 You can "uninstall" your application from a MarkLogic server with Roxy Deployer. All traces of your application will be removed from the server.
 
