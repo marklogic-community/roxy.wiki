@@ -3,9 +3,9 @@ The Roxy Deploy tool can be used to deploy to a cluster, although doing so curre
 ## build.properties
 Add properties for the host names:
 
-    host1=ml1
-    host2=ml2
-    host3=ml3
+    host1=ml1.example.com
+    host2=ml2.example.com
+    host3=ml3.example.com
 
 Add properties to name the forests:
 
