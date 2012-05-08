@@ -30,6 +30,8 @@ You can deploy your XQuery modules to a MarkLogic modules database. By default, 
 > ml dev deploy modules
 </pre>
 
+You can [substitute for some special values](https://github.com/marklogic/roxy/wiki/Deployer-Substitutions) in your source code when you deploy modules. 
+
 ##Erasing deployed source code
 You can remove all the code from your modules database with a single command. Be warned that this is potentially destructive in the wrong hands.
 
