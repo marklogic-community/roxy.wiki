@@ -1,52 +1,23 @@
-The Roxy Deploy tool can be used to deploy to a cluster, although doing so currently requires working with the deploy/ml-config.xml file and the deploy/build.properties file. In this example, assume the target is a 3-node cluster (named ml1, ml2, and ml3) and we want two forests on each node. 
+The Roxy Deploy tool can be used to deploy to a cluster. 
 
-## build.properties
-Add properties for the host names:
+## App Servers
+The app servers will be deployed to the target host, making them available on server's in that group's cluster. 
 
-    host1=ml1.example.com
-    host2=ml2.example.com
-    host3=ml3.example.com
+## Databases
+A database is present on each host where it has forests and is available to the entire cluster. The content database will be installed with at least one forest on each of the group's hosts. To change the number of forests, use this setting in deploy/build.properties:
 
-Add properties to name the forests:
+    #
+    # Number of forests to create per host in the group for the content-db
+    #
+    content-forests-per-host=1
 
-    content-f11=${app-name}-${host1}-1
-    content-f12=${app-name}-${host1}-2
-    content-f21=${app-name}-${host2}-3
-    content-f22=${app-name}-${host2}-4
-    content-f31=${app-name}-${host3}-5
-    content-f32=${app-name}-${host3}-6
+This value is used in deploy/ml-config.xml in place of forest configurations or assignments. To specify the data directory for these forests, add a <data-directory> element under the <database> element in deploy/ml-config.xml:
 
-The names are arbitrary, call them whatever you want. 
+    <database>
+      <database-name>@ml.content-db</database-name>
+      <forests-per-host>@ml.content-forests-per-host</forests-per-host>
+      <forests>
+        <data-directory>/space</data-directory>
+      </forests>
 
-## ml-config.xml
-In the &lt;assignments&gt; section, add these elements:
-
-    <assignment>
-        <forest-name>@ml.content-f11</forest-name>
-        <host>@ml.host1</host>
-    </assignment>
-    <assignment>
-        <forest-name>@ml.content-f12</forest-name>
-        <host>@ml.host1</host>
-    </assignment>
-    <assignment>
-        <forest-name>@ml.content-f21</forest-name>
-        <host>@ml.host2</host>
-    </assignment>
-    <assignment>
-        <forest-name>@ml.content-f22</forest-name>
-        <host>@ml.host2</host>
-    </assignment>
-    <assignment>
-        <forest-name>@ml.content-f31</forest-name>
-        <host>@ml.host3</host>
-    </assignment>
-    <assignment>
-        <forest-name>@ml.content-f32</forest-name>
-        <host>@ml.host3</host>
-    </assignment>
-
-Note that the ml-config.xml file is not environment specific, so this means the Deploy tool would expect to deploy to a cluster for all environments. One way to work with this is to make sure the forest names are unique independently of the hostname name. Then, in your local.properties file, you could set host1, host2 and host3 all to localhost. You would get six forests on your local box, but this would allow you to develop on a single machine and then deploy to a remote cluster. 
-
-## Roadmap
-We have a better scheme in mind, but we need to get to it. To encourage us to do so, post a comment on the [related issue](https://github.com/marklogic/roxy/issues/10) and encourage us to get to it. 
+The setting above will cause the forests to be created under the /space directory. Note that if the /space directory does not exist on all target hosts, forests will be created but will not mount successfully. 
