@@ -3,6 +3,16 @@ The Roxy framework includes a unit testing component. Unit testing typically pro
 1. Good tests give you confidence that your code does what you think it does
 2. Tests show other developers how you expect your code will be used
 
+## Configuring and Seeing tests
+To create a test app-server, make sure you have these two properties un-commented in deploy/build.properties:
+
+    test-content-db=${app-name}-content-test
+    test-port=8042
+
+Change the test-port to an open port, then run "ml {env} bootstrap". Then point your browser to 
+
+    http://{server}:{test-port}/test/
+
 ## Filename Conventions
 By convention, expect to create a test suite for a library module in your application. To get started, create a directory under src/test/suites/ named for your library module. 
 
