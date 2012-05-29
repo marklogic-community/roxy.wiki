@@ -88,5 +88,5 @@ This should be included in the appropriate suite or test setup xquery file. In t
 When loading data you 
 * create the data in the subdir mentioned above
 * then load the data (and any test modules) by running `ml <env> deploy modules`. This copies all data to the Server
-* at runtime the test data is loaded from within the server (modules database).  
+* at runtime the test data is loaded from within the Server (modules database).  
  
