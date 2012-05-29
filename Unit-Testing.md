@@ -24,7 +24,8 @@ Inside your test suite, you can create four specially-named files:
 
 You create your test modules in the test suite directory. Typically, a module has responsibility for testing a particular function. 
 
-You can also create subdirectories in your test suite. The testing component will ignore these, so they are a good place for supporting files, like test data. 
+You can also create subdirectories in your test suite. The testing component will ignore these, so they are a good place for supporting files, like test data. Test data should be placed in a subdirectory called 
+`test-data`.
 
 As an example, consider a hypothetical library module that converts Comma Separated Values (CSV) to XML called csv-lib.xqy. Let's suppose it has a function called convert. We might test that with files like the following:
 
@@ -60,3 +61,12 @@ use this instead:
 `test:assert-true($actual)`
 
 Using specific asserts makes your intentions more clear to developers who read your test code. 
+
+## Loading Data
+
+The Roxy Unit Test framework simplifies loading data for your tests. Files to be loaded can be placed in a sub-directory of your test suite called `test-data`. The test helper provides a function which will automatically use this directory as the location of test files to be loaded.
+
+`test:load-data-file(<name-of-file-to-be-loaded-without-path>,database id, <URI>)`
+
+The first parameter should be set to the filename without any path elements. 
+The database id can be determined by using the API `xdmp:database-id()`.
