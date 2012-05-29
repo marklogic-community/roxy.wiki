@@ -80,9 +80,9 @@ The database id can be determined by using the API `xdmp:database-id()`. You can
 
 This should be included in the appropriate suite or test setup xquery file. In the corresponding teardown, remove the data files by referring to the URI.
 
-  let $name := "test-chapter.xml"
-  return
-     xdmp:document-delete($name1)
+   `let $name := "test-chapter.xml"
+   return
+       xdmp:document-delete($name)`
 
 
 When loading data you 
