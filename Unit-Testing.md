@@ -56,9 +56,12 @@ The testing component has a helper library that provides several assert function
 * assert-http-get-status($url as xs:string, $options as element(xdmp-http:options), $status-code)
 
 It is good practice to use a specific assert function. So rather than:
-`test:assert-equal(fn:true(), $actual)`
+
+    test:assert-equal(fn:true(), $actual)`
+
 use this instead:
-`test:assert-true($actual)`
+
+    test:assert-true($actual)`
 
 Using specific asserts makes your intentions more clear to developers who read your test code. 
 
@@ -67,7 +70,9 @@ Using specific asserts makes your intentions more clear to developers who read y
 The Roxy Unit Test framework simplifies loading data for your tests. Files to be loaded can be placed in a sub-directory of your test suite called `test-data`. The test helper provides a function which will automatically use this directory as the location of test files to be loaded.
 
      test:load-data-file(<name-of-file-to-be-loaded-without-path>,database id, <URI>)
-e.g.
+
+example:
+
      test:load-test-file("test-article.xml", xdmp:database(), "test-article.xml")
 
 The first parameter should be set to the filename without any path elements. 
@@ -75,9 +80,9 @@ The database id can be determined by using the API `xdmp:database-id()`. You can
 
 This should be included in the appropriate suite or test setup xquery file. In the corresponding teardown, remove the data files by referring to the URI.
 
-`let $name := "test-chapter.xml"
-return
- xdmp:document-delete($name1)`
+  let $name := "test-chapter.xml"
+  return
+     xdmp:document-delete($name1)
 
 
 When loading data you 
