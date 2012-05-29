@@ -66,9 +66,9 @@ Using specific asserts makes your intentions more clear to developers who read y
 
 The Roxy Unit Test framework simplifies loading data for your tests. Files to be loaded can be placed in a sub-directory of your test suite called `test-data`. The test helper provides a function which will automatically use this directory as the location of test files to be loaded.
 
-`test:load-data-file(<name-of-file-to-be-loaded-without-path>,database id, <URI>)`
+     test:load-data-file(<name-of-file-to-be-loaded-without-path>,database id, <URI>)
 e.g.
-`test:load-test-file("test-article.xml", xdmp:database(), "test-article.xml")`
+     test:load-test-file("test-article.xml", xdmp:database(), "test-article.xml")
 
 The first parameter should be set to the filename without any path elements. 
 The database id can be determined by using the API `xdmp:database-id()`. You can also specify the name of the database as in input string to this function if needs be. The URI will be the URI of the file in the database.
