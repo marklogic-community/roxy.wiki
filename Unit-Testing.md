@@ -73,20 +73,20 @@ The Roxy Unit Test framework simplifies loading data for your tests. Files to be
 
 example:
 
-     test:load-test-file("test-article.xml", xdmp:database(), "test-article.xml")
+     test:load-test-file("test-article.xml", xdmp:database(), "/test-article.xml")
 
 The first parameter should be set to the filename without any path elements. 
-The database id can be determined by using the API `xdmp:database-id()`. You can also specify the name of the database as in input string to this function if needs be. The URI will be the URI of the file in the database.
+The database id can be determined by using the API `xdmp:database()`. You can also specify the name of the database as in input string to this function if need be. The URI will be the URI of the file in the database.
 
 This should be included in the appropriate suite or test setup xquery file. In the corresponding teardown, remove the data files by referring to the URI.
 
-   `let $name := "test-chapter.xml"
+   `let $name := "/test-article.xml"
    return
        xdmp:document-delete($name)`
 
 
 When loading data you 
-* create the data in the subdir mentioned above
+* create the data in the test-data subdir mentioned above
 * then load the data (and any test modules) by running `ml <env> deploy modules`. This copies all data to the Server
-* at runtime the test data is loaded from within the Server (modules database).  
+* at runtime the test data is loaded into your test-content-db from the modules database or filesystem if you are running out of the filesystem.  
  
