@@ -11,4 +11,9 @@ The Roxy framework relies on convention over configuration. It consists of deplo
 The application development portion of the framework provides a Model-View-Controller setup, allowing for well structured applications. The Controllers convert user inputs to values that can be passed to library module functions. The Models encapsulate functionality that relates to some concept in the application (for example, you might have a model library module that contains the functions related to managing users in your application). The Views handle the presentation logic. This separation isolates the business logic, simplifying the writing of unit tests. Isolating presentation layer functionality means that the same endpoint can serve up HTML, XML, or JSON. 
 
 ## QuickStart
-See the [Quickstart](https://github.com/marklogic/roxy/wiki/Quick-Start) to get started.
+See the [Quickstart](https://github.com/marklogic/roxy/wiki/Quick-Start) to get started with Roxy. You should be able to have an application up and running in minutes.
+
+## Advanced Topics
+
+### URL Rewriting
+See [Roxy URL Rewriting](https://github.com/marklogic/roxy/wiki/Roxy-URL-Rewriting).
