@@ -33,16 +33,3 @@ declare variable $ROXY-OPTIONS :=
     &lt;/default-layouts&gt;
   &lt;/options&gt;;
 </pre>
-
-## Extending the Routes for URL rewriting
-<pre>
-declare variable $ROXY-OPTIONS :=
-  &lt;options&gt;
-    &lt;routes&gt;
-      &lt;rest:request uri="^/my/awesome/route" /&gt;
-      {
-        $def:ROUTES/rest:request
-      }
-    &lt;/routes&gt;
-  &lt;/options&gt;;
-</pre>
