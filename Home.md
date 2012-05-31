@@ -16,4 +16,7 @@ See the [Quickstart](https://github.com/marklogic/roxy/wiki/Quick-Start) to get 
 ## Advanced Topics
 
 ### URL Rewriting
-See [Roxy URL Rewriting](https://github.com/marklogic/roxy/wiki/Roxy-URL-Rewriting).
+See [Roxy URL Rewriting](https://github.com/marklogic/roxy/wiki/Roxy-URL-Rewriting) for information on how Roxy routes URLs. This page also contains information on overriding the Roxy Rewriter.
+
+### Configuring Roxy Options
+See [Overriding Roxy Options](https://github.com/marklogic/roxy/wiki/Overriding-Roxy-Options) for information on how to customize Roxy.
