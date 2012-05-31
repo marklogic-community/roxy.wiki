@@ -1,9 +1,9 @@
 Welcome to the Roxy wiki!
 
 Roxy consists of three components:
-* MVC Framework
+* MVC Framework - Scaffolding to make writing code easier.
 * [Unit Testing Framework](https://github.com/marklogic/roxy/wiki/Unit-Testing)
-* [Deployer](https://github.com/marklogic/roxy/wiki/Deployer) - allows you to easily scaffold and deploy your application
+* [Deployer](https://github.com/marklogic/roxy/wiki/Deployer) - allows you to easily scaffold and deploy your application. So easy that you can have an application up and running in 5 minutes or less.
 
 ##Overview
 The Roxy framework relies on convention over configuration. It consists of deploy and [unit test](https://github.com/marklogic/roxy/wiki/Unit-Testing) components, as well as an approach for [building applications](https://github.com/marklogic/roxy/wiki/Building-Applications). The build component uses a configuration file that specifies application server and database settings, with a reasonable set of defaults provided as a template. It provides a tool to easily build the configuration, deploy source code and load data to multiple environments. The default files provide targets for local, dev and prod environments. 
