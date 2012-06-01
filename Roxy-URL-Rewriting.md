@@ -121,7 +121,7 @@ Here's an example showing all of the above:
     &lt;/request&gt;
     &lt;request uri="^/book/(\d+)" endpoint="/roxy/update-router.xqy"&gt;
       &lt;uri-param name="controller"&gt;book&lt;/uri-param&gt;
-      &lt;uri-param name="func"&gt;view&lt;/uri-param&gt;
+      &lt;uri-param name="func"&gt;update&lt;/uri-param&gt;
       &lt;uri-param name="id"&gt;$1&lt;/uri-param&gt;
       &lt;http method="PUT"/&gt;
     &lt;/request&gt;
