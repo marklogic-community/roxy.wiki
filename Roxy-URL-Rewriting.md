@@ -57,7 +57,7 @@ Roxy uses the following conventions for HTTP verbs:
 </table>
 
 #OVERRIDING ROXY URL ROUTES
-It is possible to extend or replace the default routing built into Roxy.
+It is possible to extend or replace the default routing built into Roxy by editing src/app/config/config.xqy.
 
 ## Extending the Routes for URL rewriting
 <pre>
