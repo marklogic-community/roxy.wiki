@@ -196,6 +196,11 @@ To create a resource for photos in Roxy simple edit `src/app/config/config.xqy` 
 <pre>
 (: this goes in src/app/config/config.xqy :)
 
+import module namespace def = "http://marklogic.com/roxy/defaults" at "/roxy/config/defaults.xqy";
+declare namespace rest = "http://marklogic.com/appservices/rest";
+
+...
+
 declare variable $c:ROXY-ROUTES := 
   &lt;routes xmlns="http://marklogic.com/appservices/rest"&gt;
     &lt;request resource="photos" /&gt;
