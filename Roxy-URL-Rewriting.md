@@ -26,7 +26,7 @@ http://server:port/search.html
     The output of main() is passed to the html view: /src/app/views/search/main.html.xqy
 </pre>
 
-If you don't provide a format, HTML is assumed. This default can be changed in /src/app/config/config.xqy
+If you don't provide a format, HTML is assumed. This default can be changed in `/src/app/config/config.xqy`
 
 **Example:**
 <pre>
@@ -57,7 +57,7 @@ Roxy uses the following conventions for HTTP verbs:
 </table>
 
 #OVERRIDING ROXY URL ROUTES
-It is possible to extend or replace the default routing built into Roxy by editing src/app/config/config.xqy.
+It is possible to extend or replace the default routing built into Roxy by editing `src/app/config/config.xqy`.
 
 ## Extending the Routes for URL rewriting
 <pre>
@@ -131,4 +131,125 @@ Here's an example showing all of the above:
     &lt;/request&gt;
     { $def:ROXY-ROUTES/rest:request }
   &lt;/routes&gt;
-;</pre>
+;
+</pre>
+
+
+## Ruby on Rails style Resources
+
+We implemented resource routing to mimic what Ruby on Rails does. See [Here](http://guides.rubyonrails.org/routing.html#resource-routing-the-rails-default) for the Rails documentation
+
+This table describes the 7 different routes that automatically map to a resource. This example is for a photos controller.xqy
+
+<table>
+  <tbody><tr>
+    <th><span class="caps">HTTP</span> Verb </th>
+    <th>Path            </th>
+    <th>action </th>
+    <th>used for                                   </th>
+  </tr>
+  <tr>
+    <td><span class="caps">GET</span>          </td>
+    <td>/photos           </td>
+    <td>index    </td>
+    <td>display a list of all photos                 </td>
+  </tr>
+  <tr>
+    <td><span class="caps">GET</span>          </td>
+    <td>/photos/new       </td>
+    <td>new      </td>
+    <td>return an <span class="caps">HTML</span> form for creating a new photo </td>
+  </tr>
+  <tr>
+    <td><span class="caps">POST</span>         </td>
+    <td>/photos           </td>
+    <td>create   </td>
+    <td>create a new photo                           </td>
+  </tr>
+  <tr>
+    <td><span class="caps">GET</span>          </td>
+    <td>/photos/:id       </td>
+    <td>show     </td>
+    <td>display a specific photo                     </td>
+  </tr>
+  <tr>
+    <td><span class="caps">GET</span>          </td>
+    <td>/photos/:id/edit  </td>
+    <td>edit     </td>
+    <td>return an <span class="caps">HTML</span> form for editing a photo      </td>
+  </tr>
+  <tr>
+    <td><span class="caps">PUT</span>          </td>
+    <td>/photos/:id       </td>
+    <td>update   </td>
+    <td>update a specific photo                      </td>
+  </tr>
+  <tr>
+    <td><span class="caps">DELETE</span>       </td>
+    <td>/photos/:id       </td>
+    <td>destroy  </td>
+    <td>delete a specific photo                      </td>
+  </tr>
+</tbody></table>
+
+To create a resource for photos in Roxy simple edit `src/app/config/config.xqy` like so
+<pre>
+(: this goes in src/app/config/config.xqy :)
+
+declare variable $c:ROXY-ROUTES := 
+  &lt;routes xmlns="http://marklogic.com/appservices/rest"&gt;
+    &lt;request resource="photos" /&gt;
+    { $def:ROXY-ROUTES/rest:request }
+  &lt;/routes&gt;
+;
+</pre>
+
+Now you need to edit your `src/app/controllers/photos.xqy` controller to support the following methods:
+
+<pre>
+(: this goes in src/app/controlles/photos.xqy :)
+
+declare function c:index()
+{
+  (: list all of your photos :)
+};
+
+declare function c:new()
+{
+  (: return a form to create a new photo :)
+};
+
+declare function c:create()
+{
+  (: create a new photo from the given HTTP request parameters :)
+};
+
+declare function c:show()
+{
+  (: return the photo with the given id :)
+  let $id := req:get("id")
+  ...
+};
+
+declare function c:edit()
+{
+  (: return a form to edit the photo with the given id :)
+  let $id := req:get("id")
+  ...
+};
+
+declare function c:update()
+{
+  (: update the photo with the given id :)
+  let $id := req:get("id")
+  let $body := xdmp:get-request-body()
+  ...
+};
+
+declare function c:destroy()
+{
+  (: delete the photo with the given id :)
+  let $id := req:get("id")
+  ...
+};
+</pre>
