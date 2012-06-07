@@ -33,7 +33,7 @@ You can deploy your XQuery modules to a MarkLogic modules database. By default, 
 You can [substitute for some special values](https://github.com/marklogic/roxy/wiki/Deployer-Substitutions) in your source code when you deploy modules. 
 
 ###Using the filesystem for modules
-Many developers prefer using the filesystem for developing on their local systems. Doing so saves the trouble of having to deploy modules between changes. To set this up, edit your deploy/local.properties file and set these values:
+Many developers prefer using the filesystem for developing on their local systems. Doing so saves the trouble of having to deploy modules between changes. To set this up, edit your deploy/local.properties file (create it if necessary) and set these values:
 
     app-modules-db=filesystem
     modules-root=<full path to your code>
