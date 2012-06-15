@@ -65,7 +65,7 @@ declare variable $ROXY-ROUTES :=
   &lt;routes xmlns="http://marklogic.com/appservices/rest"&gt;
     &lt;request uri="^/my/awesome/route" /&gt;
     {
-      $def:ROUTES/rest:request
+      $def:ROXY-ROUTES/rest:request
     }
   &lt;/routes&gt;;
 </pre>
