@@ -13,7 +13,7 @@ Example
         lib:something-useful()
     };
 
-This says that when a client requests /user/register.html, use the view at /src/views/register.html.xqy. 
+This says that when a client requests /user/register.html, use the view at /src/views/welcome.html.xqy. 
 
 Bad Example
 
@@ -41,7 +41,7 @@ Example
         lib:something-useful()
     };
 
-This says that when a client requests /user/register.html, use the view at /src/views/layouts/greetings.html.xqy. 
+This says that when a client requests /user/register.html, use the layout at /src/views/layouts/greetings.html.xqy. 
 ***
 ### ch:use-layout($layout as xs:string?)
 Works the same as ch:use-layout($layout as xs:string?, $formats as xs:string*), but applies to all formats. 
