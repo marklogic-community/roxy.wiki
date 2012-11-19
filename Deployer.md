@@ -70,6 +70,9 @@ You can remove all the data from your content database with a single command. Be
 > ml local clean content
 </pre>
 
+## CPF
+You can use Roxy to [work with CPF](https://github.com/marklogic/roxy/wiki/Working-with-CPF). 
+
 ##Unit Testing
 You can invoke your Roxy Unit Tests with the Deployer.
 
