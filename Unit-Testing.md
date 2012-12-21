@@ -90,3 +90,5 @@ When loading data you
 * then load the data (and any test modules) by running `ml <env> deploy modules`. This copies all data to the Server
 * at runtime the test data is loaded into your test-content-db from the modules database or filesystem if you are running out of the filesystem.  
  
+## Unit Testing Patterns
+* [Testing functions that change the database](https://github.com/marklogic/roxy/wiki/Transactional-Unit-Tests)
