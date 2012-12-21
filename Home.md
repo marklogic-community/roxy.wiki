@@ -1,7 +1,7 @@
 Welcome to the Roxy wiki!
 
 Roxy consists of three components:
-* MVC Framework - Scaffolding to make writing code easier.
+* [MVC Framework](https://github.com/marklogic/roxy/wiki/Building-Applications) - Scaffolding to make writing code easier.
 * [Unit Testing Framework](https://github.com/marklogic/roxy/wiki/Unit-Testing)
 * [Deployer](https://github.com/marklogic/roxy/wiki/Deployer) - allows you to easily scaffold and deploy your application. So easy that you can have an application up and running in 5 minutes or less.
 
