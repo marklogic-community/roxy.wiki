@@ -14,7 +14,7 @@ The application development portion of the framework provides a Model-View-Contr
 If you are on a *Nix system then you can download the [Roxy Script](https://raw.github.com/marklogic/roxy/dev/ml) and put it in your executable path.
 
 You can also create an alias to run the script from github directly. This won't work if you are without an internet connection.
-`> alias ml='\curl -s -L https://raw.github.com/marklogic/roxy/dev/ml | bash -s'`
+`> alias ml='bash <(curl -s https://raw.github.com/marklogic/roxy/dev/ml)'`
 
 Now you can run the ml command from anywhere on your system.
 
