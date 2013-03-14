@@ -10,7 +10,7 @@ The Deploy tool sees this in the configuration and replaces "@ml.modules-root" w
 ## Using properties in source code
 Roxy provides an XQuery configuration module in src/app/config/config.xqy. The Roxy Deploy tool will look for substitutions there as well. For example, suppose you want your source code to know what environment it's running it. This will do it: 
 
-    declare variable $c:ENV := "@environment";
+    declare variable $c:ENV := "@ml.environment";
 
 After running "ml dev deploy modules", this line will become:
 
