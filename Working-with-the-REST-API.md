@@ -1,5 +1,20 @@
 Roxy 1.3 and later allow you to combine MarkLogic's new REST API with your Roxy MVC code, serving up both from the same app server. For such applications, you won't need a proxy for your JavaScript code to be able to hit the REST API on some other port. 
 
+As of Roxy 1.4 (currently on the dev branch), you can use the --app-type parameter to specify what kind of application you want. Use this with the "ml new" command when setting up a new project, or follow the tips on this page to update an existing project for the different app types. 
+
+## Application Types
+### MVC
+    ml new my-app --app-type=mvc
+This is the default kind of application. Use this to build a Roxy MVC application that does not use the MarkLogic REST API. 
+
+### REST
+    ml new my-app --app-type=rest
+This type of application uses the MarkLogic REST API but not MVC. With this type of application, you can use the deployer with Application Builder. The new application will not have anything under the src directory, but will have a rest-api directory. Add your source and put your REST API options under $project/rest-api. The deployer will put the options where they need to be. 
+
+### Hybrid
+    ml new my-app --app-type=hybrid
+The best of both worlds! With this application type, you can use the REST API and Roxy MVC together. 
+
 ## Properties
 Activate the REST API settings by specifying the application type, using the app-type property. You'll find it set in deploy/default.properties (as always, don't change it there; copy it to deploy/build.properties to override it). Set the value to "mvc" (the default), "rest", or "hybrid". 
 
@@ -8,8 +23,6 @@ Activate the REST API settings by specifying the application type, using the app
 * hybrid -- an application that uses both Roxy MVC and REST
 
 Currently there are few differences between "rest" and "hybrid". If you want the REST API you probably want hybrid. 
-
-_Side note: I have [a ticket](https://github.com/marklogic/roxy/issues/63) to let you specify a project type when using "ml new". If you'd like to see this, please comment on the ticket, which will encourage me to get to it._
 
 ## REST API Options
 
