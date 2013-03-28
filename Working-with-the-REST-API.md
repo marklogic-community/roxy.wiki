@@ -81,7 +81,20 @@ Assuming you have this file in ./rest-ext/easy.xqy, the MarkLogic-documented pro
     -d@"./rest-ext/easy.xqy" \
     "http://localhost:8020/v1/config/resources/easy?method=get&get:thing1=xs:string&get:thing2=xs:string"
 
-TODO: notes on how to deploy without using curl
+In Roxy 1.4+, you can specify a rest-ext.dir property (default value: "rest-ext.dir=${basedir}/rest-ext"). Put your extension modules there, and the "ml {env} deploy modules" command will construct and execute the HTTP PUT command needed. 
+
+In order to build the correct parameters, you module needs to make clear what the parameters are. Take a look at the XQuery annotations in the code:
+
+    %roxy:params("thing1=xs:string", "thing2=xs:string")
+
+Roxy will look for annotations of this form as part of the function declarations. The deployer doesn't actually pay attention to the namespace of the annotation; it's looking specifically for "%roxy:params". Inside the annotation, list each parameter and its type. 
+
+When calling your new endpoint, don't forget the rs: prefix on the parameters, as required by MarkLogic:
+
+    http://localhost:8020/v1/resources/easy?rs:thing1=foo&rs:thing2=bar
+
+### Dependent Libraries
+Put any library modules that your extensions need under your src directory (src/app/models/ for hybrid apps). The deployer will upload the contents of src normally. 
 
 ## Extensions and Transformations
 
