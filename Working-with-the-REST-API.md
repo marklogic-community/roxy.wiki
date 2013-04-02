@@ -53,25 +53,24 @@ Do not try to get the rest-api into the right place by putting it under src/{gro
 ## REST API Service Extensions
 The MarkLogic REST API can be configured to meet many needs, but sometimes, you need to write an extension. As of Roxy 1.4, the deployer will deploy extensions in a specified directory. Deploying extensions typically requires running a curl command that includes the names of the supported HTTP verbs and the function parameters as HTTP parameters. Consider this module:
 
-`xquery version "1.0-ml";
-
-module namespace ez = "http://marklogic.com/rest-api/resource/easy";
-
-declare namespace roxy = "http://marklogic.com/roxy";
-
-(:
- : Just writes the one parameter to the log file.
- :)
-declare
-%roxy:params("thing1=xs:string", "thing2=xs:string")
-function ez:get(
-  $context as map:map,
-  $params  as map:map
-) as document-node()*
-{
-  xdmp:log("ez:get: " || map:get($params, "thing1") || "; " || map:get($params, "thing2"))
-};
-`
+    xquery version "1.0-ml";
+    
+    module namespace ez = "http://marklogic.com/rest-api/resource/easy";
+    
+    declare namespace roxy = "http://marklogic.com/roxy";
+    
+    (:
+     : Just writes the one parameter to the log file.
+     :)
+    declare
+    %roxy:params("thing1=xs:string", "thing2=xs:string")
+    function ez:get(
+      $context as map:map,
+      $params  as map:map
+    ) as document-node()*
+    {
+      xdmp:log("ez:get: " || map:get($params, "thing1") || "; " || map:get($params, "thing2"))
+    };
 
 Note the use of XQuery annotations, a new feature in MarkLogic 6 (backward compatibility isn't an issue, because this is only relevant to the REST API, which also depends on ML6). More on that in a moment. 
 
