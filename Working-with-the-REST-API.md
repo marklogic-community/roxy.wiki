@@ -92,6 +92,13 @@ When calling your new endpoint, don't forget the rs: prefix on the parameters, a
 
     http://localhost:8020/v1/resources/easy?rs:thing1=foo&rs:thing2=bar
 
+### Scaffolding
+Roxy will create the skeleton of an extension for you. 
+
+    $ ml extend app:tag
+
+This will create a module called tag.xqy in the directory pointed to by your rest-ext.dir property. "tag" will also be used in the module's namespace, as needed by MarkLogic. The optional prefix will be used as the prefix for the module functions. 
+
 ### Dependent Libraries
 Put any library modules that your extensions need under your src directory (src/app/models/ for hybrid apps). The deployer will upload the contents of src normally. 
 
