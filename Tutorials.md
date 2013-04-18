@@ -10,6 +10,7 @@ _As I get around to writing up tutorials or reviewing those made by others, I'll
 
 ## Deployer
 * [How to use the Roxy Deployer with an Application Builder project](http://blog.davidcassel.net/2013/03/roxy-deployer-and-application-builder/) -- David Cassel, 2013-03-19, Roxy 1.4, MarkLogic 6.0-2.3
+* [Creating a Hybrid application with Roxy](http://adamfowlerml.wordpress.com/2013/04/18/creating-a-new-roxy-rest-api-hybrid-app-video/) -- Adam Fowler, 2013-04-18, Roxy 1.4, MarkLogic 6.0-2.3
 
 ## Roxy MVC
 * [Creating a MarkLogic Search Widget](http://garyrusso.wordpress.com/2012/11/12/creating-a-marklogic-search-widget/) -- Gary Russo, 2012-11-12, Roxy ?, MarkLogic ?
