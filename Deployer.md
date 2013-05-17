@@ -170,9 +170,14 @@ $roxy/src/app/models/user-lib.xqy
 # Processing Content
 You can use Roxy and Corb together to process content. Once you have bootstrapped, deployed modules, and loaded some data, you can run Corb jobs on those documents like this:
 
-**Example**
+**Examples**
 <pre>
-> ml local corb --modules=/task/fix-dates.xqy
+# Assumes /corb/stuff-uris.xqy and /corb/do-something.xqy exist in your src directory and have been deployed
+> ml local corb --uris=/corb/stuff-uris.xqy --modules=/corb/do-something.xqy
+
+# This version will look for a module on the filesystem and install it in your modules database. This is necessary when using --collection, unless /get-uris.xqy is already installed. Yes, it's probably already there because you deployed modules. This is how Corb works. 
+> ml local corb --collection=stuff --modules=src/corb/do-something.xqy --install=true
 </pre>
 
 Use "ml corb -h" to see the options. 
+
