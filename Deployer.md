@@ -172,7 +172,7 @@ You can use Roxy and Corb together to process content. Once you have bootstrappe
 
 **Example**
 <pre>
-> ml corb --modules=/task/fix-dates.xqy
+> ml local corb --modules=/task/fix-dates.xqy
 </pre>
 
 Use "ml corb -h" to see the options. 
