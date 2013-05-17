@@ -62,6 +62,8 @@ You can deploy content to your content database. By default, all files under $ro
 > ml local deploy content
 </pre>
 
+[You can also load content using recordloader, xqsync, or corb](https://github.com/marklogic/roxy/wiki/Loading-Data). 
+
 ##Erasing deployed content
 You can remove all the data from your content database with a single command. Be warned that this is potentially destructive in the wrong hands.
 
