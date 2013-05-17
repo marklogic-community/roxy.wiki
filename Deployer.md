@@ -166,3 +166,13 @@ A model file will be created at $roxy/src/app/models/$name.xqy
 creates:
 $roxy/src/app/models/user-lib.xqy
 </pre>
+
+# Processing Content
+You can use Roxy and Corb together to process content. Once you have bootstrapped, deployed modules, and loaded some data, you can run Corb jobs on those documents like this:
+
+**Example**
+<pre>
+> ml corb --modules=/task/fix-dates.xqy
+</pre>
+
+Use "ml corb -h" to see the options. 
