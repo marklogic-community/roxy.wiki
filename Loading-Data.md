@@ -25,7 +25,11 @@ Then run XQSync:
 
 Note that Roxy assumes the properties file will be in the deploy directory, so don't specify that on the command line. 
 
-Also note that you can make a pull.xqs file to pull data from an existing database by changing the properties above. 
+Also note that you can make a pull.xqs file to pull data from an existing database by changing the properties above, making this a push or pull tool. 
 
 # Loading content with RecordLoader
-Very similar to using XQSync. 
+Very similar to using XQSync. See the [RecordLoader README](http://marklogic.github.io/recordloader/) for the available properties. Assuming you have set up a file deploy/pull.rl, you can run it like this:
+
+    ml local recordloader load.rl
+
+Substitutions work in a recordloader properties file, just like they do for XQSync. 
