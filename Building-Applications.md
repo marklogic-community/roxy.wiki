@@ -1,4 +1,5 @@
-Using Roxy to building applications means splitting your code along MVC lines. 
+When building a Roxy MVC or Hybrid app, here's how the MVC pattern is used. 
+
 ## Controllers (/src/app/controllers/)
 Controllers take user inputs, converts them into parameters to model functions. The controller also sends data to the view and can modify the default view or layout to use. Roxy provides [controller helpers](https://github.com/marklogic/roxy/wiki/Controller-Helpers) and request helpers. 
 
@@ -23,3 +24,6 @@ You might be able to use a single layout for your entire application, but someti
 
 ### Helpers (/src/app/views/helpers/)
 This directory provides a home for reusable presentation-layer code. When you have a feature that appears on multiple pages, abstract it out and put it in a helper library. 
+
+## Flow of Information
+[See how information is passed among the layers](https://github.com/marklogic/roxy/wiki/Information-Flow).
