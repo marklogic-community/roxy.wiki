@@ -19,7 +19,16 @@ Naturally, your application is under version control, so it will be easy to see 
 
 ## Copy files
 
-The copy commands below will overwrite your deploy/app_specific.rb. If you're using git (or something similar), it's easy enough to just do the copies and then "$ git checkout deploy/app_specific.rb" to restore it. Alternatively, make a copy of that file before you do the commands below. 
+There are two files you might have changed that will get overwritten in this procedure. 
+* deploy/app_specific.rb
+* src/app/config/config.xqy
+
+There are two simple ways to handle this. 
+
+1. Do the copy commands below, then use "$ git checkout deploy/app_specific.rb" to restore your version. 
+2. Make a copy of each of the two files, do the copy commands below, then copy your originals back into place. 
+
+Here are the steps:
 
     $ cd ~/git/old-app/
     $ cp -r ~/git/roxy/deploy/* deploy
