@@ -23,6 +23,8 @@ You'll want to make sure that your updated code and configuration work completel
 
     # THIS WILL FULLY REMOVE YOUR APP FROM MARKLOGIC, SOURCE AND DATA
     $ ml local wipe
+    # You will probably be told you need to restart MarkLogic. Assuming so:
+    $ ml local restart
     $ ml local bootstrap
 
 If the bootstrap doesn't result in the full setup that you expect, try it with the verbose flag:
