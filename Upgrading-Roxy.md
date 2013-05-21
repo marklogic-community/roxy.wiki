@@ -13,6 +13,8 @@ and both are up-to-date and have no local modifications.
     $ cp -r ~/git/roxy/src/roxy/* src/roxy
     $ cp ~/git/roxy/ml .
     $ cp ~/git/roxy/ml.bat .
+    $ cp ~/git/roxy/version.txt .
+    $ cp ~/git/roxy/CHANGELOG.mdown .
 
 The deploy and src/roxy directories are Roxy code. Your source code modifications should not have touched anything under src/roxy. Your only changes under deploy should be ml-config.xml, build.properties, and {environment}.properties files, none of which will exist under Roxy's deploy directory. 
 
