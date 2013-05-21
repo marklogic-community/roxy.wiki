@@ -1,12 +1,25 @@
 We continue to make improvements to Roxy. Every now and then, you may want to upgrade an existing Roxy-based project to the latest version of Roxy. This page is not intended to get you from any version of Roxy to any later version of Roxy, but should cover most cases. 
 
-## Copy files
-Assuming that I have 
+## Assumptions
+### You are ready to copy
+I assume that you have
 
     ~/git/old-app/
     ~/git/roxy/
 
-and both are up-to-date and have no local modifications. 
+and both are up-to-date and have no local modifications. ~/git/roxy/ is a fresh copy of the version of Roxy you want to upgrade to -- this might be the latest on the master branch or you can go for the latest and get the dev branch. Note that you should *not* run "ml init" in the ~/git/roxy/ directory -- you want it just like it is here on GitHub. 
+
+### You've only changed what you should
+Under the deploy directory, you should be working with build.properties, environment-specific properties files, ml-config.xml, and app_specific.rb. Only app_specific.rb will get overwritten by the procedure below (we'll handle that). You should explicitly not have edited default.properties, as noted in the comment at the top of that file. 
+
+Likewise, you should not have edited anything under src/roxy/. 
+
+### Git
+Naturally, your application is under version control, so it will be easy to see what changed and revert any accidents. 
+
+## Copy files
+
+The copy commands below will overwrite your deploy/app_specific.rb. If you're using git (or something similar), it's easy enough to just do the copies and then "$ git checkout deploy/app_specific.rb" to restore it. Alternatively, make a copy of that file before you do the commands below. 
 
     $ cd ~/git/old-app/
     $ cp -r ~/git/roxy/deploy/* deploy
@@ -16,14 +29,12 @@ and both are up-to-date and have no local modifications.
     $ cp ~/git/roxy/version.txt .
     $ cp ~/git/roxy/CHANGELOG.mdown .
 
-The deploy and src/roxy directories are Roxy code. Your source code modifications should not have touched anything under src/roxy. Your only changes under deploy should be ml-config.xml, build.properties, and {environment}.properties files, none of which will exist under Roxy's deploy directory. 
-
 ## Re-bootstrap
 You'll want to make sure that your updated code and configuration work completely. You can test by doing the following steps (I'm using the local environment to test): 
 
-    # THIS WILL FULLY REMOVE YOUR APP FROM MARKLOGIC, SOURCE AND DATA
+    # THIS WILL FULLY REMOVE YOUR APP FROM MARKLOGIC -- SOURCE AND DATA
     $ ml local wipe
-    # You will probably be told you need to restart MarkLogic. Assuming so:
+    # You will be told you need to restart MarkLogic. Assuming so:
     $ ml local restart
     $ ml local bootstrap
 
@@ -31,7 +42,7 @@ If the bootstrap doesn't result in the full setup that you expect, try it with t
 
     $ ml local bootstrap -v
 
-Once that works, deploy your modules and content and test your app. 
+Once that works, deploy your modules, cpf (if necessary), content and test your app. 
 
 ## Troubleshooting
 
