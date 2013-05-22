@@ -1,5 +1,5 @@
 #Roxy URL Conventions
-Roxy uses the following convention out of the box for URL rewriting.
+For MVC and Hybrid applications, Roxy uses the following convention out of the box for URL rewriting.
 
 <pre>
 http://server:port/controller/function.format
@@ -17,7 +17,7 @@ http://server:port/search/find.html
     The output of find() is passed to the html view: /src/app/views/search/find.html.xqy
 </pre>
 
-If you don't provide a function then main() is assumed.
+If you don't provide a function the default function is assumed. This is typically main(), but [can be overridden in src/app/config/config.xqy](https://github.com/marklogic/roxy/wiki/Overriding-Roxy-Options). 
 
 **Example:**
 <pre>
@@ -26,7 +26,7 @@ http://server:port/search.html
     The output of main() is passed to the html view: /src/app/views/search/main.html.xqy
 </pre>
 
-If you don't provide a format, HTML is assumed. This default can be changed in `/src/app/config/config.xqy`
+If you don't provide a format, HTML is assumed. This default [can be changed in `/src/app/config/config.xqy`](https://github.com/marklogic/roxy/wiki/Overriding-Roxy-Options)
 
 **Example:**
 <pre>
@@ -49,10 +49,16 @@ Roxy uses the following conventions for HTTP verbs:
 	 <td>GET</td><td>query</td>
 	</tr>
 	<tr>
+	 <td>HEAD</td><td>query</td>
+	</tr>
+	<tr>
 	 <td>POST</td><td>update</td>
 	</tr>
 	<tr>
 	 <td>PUT</td><td>update</td>
+	</tr>
+	<tr>
+	 <td>DELETE</td><td>update</td>
 	</tr>
 </table>
 
@@ -60,10 +66,12 @@ Roxy uses the following conventions for HTTP verbs:
 It is possible to extend or replace the default routing built into Roxy by editing `src/app/config/config.xqy`.
 
 ## Extending the Routes for URL rewriting
+The built-in rules provide mappings for the controller/function routing and for the css, images, and js directories under public. If you want to supplement that, you can add your own rules before the built-in ones are included. For example, suppose you want to put the [MarkLogic Visualization Widgets](http://developer.marklogic.com/products/visualization-widgets) into your public directory in a directory called mlviz and that you want a public/html directory with simple html pages in it. 
 <pre>
 declare variable $ROXY-ROUTES :=
   &lt;routes xmlns="http://marklogic.com/appservices/rest"&gt;
-    &lt;request uri="^/my/awesome/route" /&gt;
+    &lt;request uri="^/mlviz/(.*)" endpoint="/public/mlviz/$1"/&gt;
+    &lt;request uri="^/html/(.*)" endpoint="/public/html/$1"/&gt;
     {
       $def:ROXY-ROUTES/rest:request
     }
@@ -71,10 +79,13 @@ declare variable $ROXY-ROUTES :=
 </pre>
 
 ## Replacing the Routes for URL rewriting with your own
+In other cases, you might want to replace the built-in routes with your own set. In that case, you would delete the reference to $def:ROXY-ROUTES/rest:request and just add your own routes. You might do this if you've decided to use a different way of mapping from URIs to XQuery functions. 
+
+Here's the mlviz example again, but this time with the default routes removed. As written, the Visualization Widgets are the only URLs this will handle. 
 <pre>
 declare variable $ROXY-ROUTES :=
   &lt;routes xmlns="http://marklogic.com/appservices/rest"&gt;
-    &lt;request uri="^/my/awesome/route" /&gt;
+    &lt;request uri="^/mlviz/(.*)" endpoint="/public/mlviz/$1"/&gt;
   &lt;/routes&gt;;
 </pre>
 
@@ -258,3 +269,11 @@ declare function c:destroy()
   ...
 };
 </pre>
+
+#Using Your Own Rewriter
+If the provided rewriter doesn't do what you want, you have the option to by-pass it. You can write your own rewriter module, then in deploy/build.properties set the url-rewriter property to point to it. Put your module  outside the src/roxy directory to upgrades easy. 
+
+    # in deploy/build.properties
+    url-rewriter=/app/rewriter.xqy
+
+The next time you bootstrap, your app server will start using your new rewriter. 
