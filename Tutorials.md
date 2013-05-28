@@ -1,5 +1,26 @@
 _As I get around to writing up tutorials or reviewing those made by others, I'll add them to this list. If you've written or know of a tutorial that should be listed here, let me know. You can also request tutorials through the GitHub ticketing system._
 
+I'm planning a series of videos that I'll post here as I get them done. [Playlist](https://www.youtube.com/playlist?list=PLThdqVZ99FdKGAmwDmPRObAJWa_i9rUQO)
+
+* [Introduction to Roxy for MarkLogic](https://www.youtube.com/watch?v=ysX2okZVCQg): What is Roxy? Why use it? Where do I get it? 
+* [Getting Started](https://www.youtube.com/watch?v=mA7GC9_WeKs): What can the ml script do? What kinds of applications are supported? How do I get the script? How do I create a project? 
+* Configuration: What files control the configuration? How can I make things different across environments? How do I add environments? 
+* Adding Indexes
+* Deploying Code
+* Loading Data
+* The REST API - options and properties
+* The REST API - extensions
+* Working with Application Builder
+* Unit Tesing
+* Security
+* Content Processing Framework
+* Using Corb
+* MVC: Concepts
+* MVC: Controllers & Models
+* MVC: Views & Layouts
+
+# Contributed
+
 ## Introductions
 * [Roxy Intro for the Crazily Busy](http://adamfowlerml.wordpress.com/2012/11/02/roxy-intro-for-the-crazily-busy-part-1/) -- Adam Fowler, 2012-11-02, Roxy ?, MarkLogic ?
 * [Gary's Intro to Roxy (video)](http://garyrusso.wordpress.com/2012/08/17/grokking-marklogics-roxy-framework/) -- Gary Russo, 2012-08-17, Roxy ?, MarkLogic ?
