@@ -10,6 +10,7 @@ I'm planning a series of videos that I'll post here as I get them done. [Playlis
 * Loading Data
 * The REST API - options and properties
 * The REST API - extensions
+* Upgrading Roxy
 * Working with Application Builder
 * Unit Tesing
 * Security
