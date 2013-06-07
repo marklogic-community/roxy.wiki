@@ -31,12 +31,12 @@ MarkLogic's REST API relies on a set of options to tell it how to search; MarkLo
 Example contents:
 
     $ cd {project-home}
-    $ find rest-api
-    rest-api
-    rest-api/options
-    rest-api/options/all.xml
-    rest-api/options/default.xml
-    rest-api/properties.xml
+    $ find rest-api/config
+    rest-api/config
+    rest-api/config/options
+    rest-api/config/options/all.xml
+    rest-api/config/options/default.xml
+    rest-api/config/properties.xml
 
 ### Verifying
 
