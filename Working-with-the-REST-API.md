@@ -26,7 +26,7 @@ Currently there are few differences between "rest" and "hybrid". If you want the
 
 ## REST API Options
 
-MarkLogic's REST API relies on a set of options to tell it how to search; MarkLogic has [a REST API Developer's Guide](http://docs.marklogic.com/guide/rest-dev) for details on how to use the options. The REST API code expects to find its options in the modules database at /{group-name}/{appserver-name}/rest-api/.... To make sure your options are put in the right place, put them in your {project-home}/rest-api/. You will need to create these, although you can get examples by generating an Application Builder project and looking in the /{group-name}/{appserver-name}/rest-api/ directory in the modules database that it generates. Put all contents (recursively) of that directory into your {project-home}/rest-api directory and the deployer will make sure it goes to the right place. 
+MarkLogic's REST API relies on a set of options to tell it how to search; MarkLogic has [a REST API Developer's Guide](http://docs.marklogic.com/guide/rest-dev) for details on how to use the options. The REST API code expects to find its options in the modules database at /{group-name}/{appserver-name}/rest-api/.... To make sure your options are put in the right place, put them in your {project-home}/rest-api/config/. You will need to create these, although you can get examples by generating an Application Builder project and looking in the /{group-name}/{appserver-name}/rest-api/ directory in the modules database that it generates. Put all contents (recursively) of that directory into your {project-home}/rest-api/config/ directory and the deployer will make sure it goes to the right place. 
 
 Example contents:
 
@@ -40,7 +40,7 @@ Example contents:
 
 ### Verifying
 
-After running "ml {env} deploy modules", you can test that the REST API was set up correctly by pointing a browser to http://{server}:{port}/v1/search?options=all (assuming the presence of {project-home}/rest-api/options/all.xml. If you get a search:response element back, all's well. If you got an error, then the all.xml options file did not get where it needs to be. 
+After running "ml {env} deploy modules", you can test that the REST API was set up correctly by pointing a browser to http://{server}:{port}/v1/search?options=all (assuming the presence of {project-home}/rest-api/config/options/all.xml. If you get a search:response element back, all's well. If you got an error, then the all.xml options file did not get where it needs to be. 
 
 ### Options
 
@@ -74,13 +74,13 @@ The MarkLogic REST API can be configured to meet many needs, but sometimes, you 
 
 Note the use of XQuery annotations, a new feature in MarkLogic 6 (backward compatibility isn't an issue, because this is only relevant to the REST API, which also depends on ML6). More on that in a moment. 
 
-Assuming you have this file in ./rest-ext/easy.xqy, the MarkLogic-documented process to deploy this extension to a REST API app server on localhost:8020 is:
+Assuming you have this file in ./rest-api/ext/easy.xqy, the MarkLogic-documented process to deploy this extension to a REST API app server on localhost:8020 is:
 
     curl --anyauth --user admin:admin -X PUT -H "Content-type: application/xquery" \
-    -d@"./rest-ext/easy.xqy" \
+    -d@"./rest-api/ext/easy.xqy" \
     "http://localhost:8020/v1/config/resources/easy?method=get&get:thing1=xs:string&get:thing2=xs:string"
 
-In Roxy 1.4+, you can specify a rest-ext.dir property (default value: "rest-ext.dir=${basedir}/rest-ext"). Put your extension modules there, and the "ml {env} deploy modules" command will construct and execute the HTTP PUT command needed. 
+In Roxy 1.4+, you can specify a rest-ext.dir property (default value: "rest-ext.dir=${basedir}/rest-api/ext"). Put your extension modules there, and the "ml {env} deploy modules" command will construct and execute the HTTP PUT command needed. 
 
 In order to build the correct parameters, your module needs to make clear what the parameters are. Take a look at the XQuery annotations in the code:
 
