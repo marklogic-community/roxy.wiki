@@ -4,7 +4,7 @@ I'm planning a series of videos that I'll post here as I get them done. [Playlis
 
 * [Introduction to Roxy for MarkLogic](https://www.youtube.com/watch?v=ysX2okZVCQg): What is Roxy? Why use it? Where do I get it? 
 * [Getting Started](https://www.youtube.com/watch?v=mA7GC9_WeKs): What can the ml script do? What kinds of applications are supported? How do I get the script? How do I create a project? 
-* Configuration: What files control the configuration? How can I make things different across environments? How do I add environments? 
+* [Configuration](http://www.youtube.com/watch?v=KCspJ-BP4T0): What files control the configuration? How can I make things different across environments? How do I add environments? 
 * Adding Indexes
 * Deploying Code
 * Loading Data
