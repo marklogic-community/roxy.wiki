@@ -116,25 +116,25 @@ If your content transformation is defined as an XQuery module, you'll need to in
     declare 
     %roxy:params("uri=xs:string", "priority=xs:int")
     function example:transform(
-     $context as map:map,
-     $params as map:map,
-     $content as document-node()
+      $context as map:map,
+      $params as map:map,
+      $content as document-node()
     ) as document-node()
     {
-     if (fn:empty($content/*)) then $content
-     else
-     let $value := (map:get($params,"value"),"UNDEFINED")[1]
-     let $name := (map:get($params, "name"), "transformed")[1]
-     let $root := $content/*
-     return document {
-     $root/preceding-sibling::node(),
-     element {fn:name($root)} {
-    attribute { fn:QName("", $name) } {$value},
-     $root/@*,
-     $root/node()
-     },
-     $root/following-sibling::node()
-     }
+      if (fn:empty($content/*)) then $content
+      else
+        let $value := (map:get($params,"value"),"UNDEFINED")[1]
+        let $name := (map:get($params, "name"), "transformed")[1]
+        let $root := $content/*
+        return document {
+          $root/preceding-sibling::node(),
+          element {fn:name($root)} {
+            attribute { fn:QName("", $name) } {$value},
+            $root/@*,
+            $root/node()
+          },
+          $root/following-sibling::node()
+        }
     };
 
 Content transformations can also be defined as XSL transforms. XSL transforms also require expected parameters to be defined in the file but since XSL isn't XQuery and thus doesn't support XQuery annotations, you can specify these in the same format but within an XML comment:
