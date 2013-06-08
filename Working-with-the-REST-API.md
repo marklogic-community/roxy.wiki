@@ -106,7 +106,7 @@ Put any library modules that your extensions need under your src directory (src/
 
 Roxy can also manage and deploy REST API content transformations. This is handled similarly to the REST API Service Extensions, except that the XQuery and/or XSLT files representing the transforms should be maintained in the ./rest-api/transforms directory (if you wish to change the default location of this directory, you can change it with the rest-transforms.dir property in the properties files).
 
-If your content transformation is defined as an XQuery module, you'll need to include the same XQuery annotation (%roxy:params()) that defines the transform's expected parameters:
+If your content transformation is defined as an XQuery module, you'll need to include the same XQuery annotation (%roxy:params()) that defines the transform's expected parameters. The name of the XQuery module must match the last part of the namespace. In the example, the transformation must be in add-attr.xqy. 
 
     xquery version "1.0-ml";
     module namespace example = "http://marklogic.com/rest-api/transform/add-attr";
