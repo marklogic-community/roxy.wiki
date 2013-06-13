@@ -31,5 +31,8 @@ See [Roxy URL Rewriting](https://github.com/marklogic/roxy/wiki/Roxy-URL-Rewriti
 ### Configuring Roxy Options
 See [Overriding Roxy Options](https://github.com/marklogic/roxy/wiki/Overriding-Roxy-Options) for information on how to customize Roxy.
 
+### Security
+See [the Security page](https://github.com/marklogic/roxy/wiki/Security) for information about roles, users, amps, privileges, and SSL. 
+
 ## Troubleshooting
 Having trouble? Try the [Troubleshooting](https://github.com/marklogic/roxy/wiki/Troubleshooting) page. 
