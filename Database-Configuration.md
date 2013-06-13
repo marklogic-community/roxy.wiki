@@ -4,6 +4,14 @@ Database settings are configured by adding the appropriate element as a child to
 
     <uri-lexicon>true</uri-lexicon>
 
+This can be done with any database property. Refer to MarkLogic's databases.xml file to see the format. **NOTE: do not manually edit databases.xml -- you will likely mess up your server.** 
+
+To make the setting dependent on the environment, set it with a property instead of hard-coding a value. 
+
+    <uri-lexicon>@ml.uri-lexicon</uri-lexicon>
+
+If you do this, you must define the property in build.properties so that it is available for every environment. If you don't, the property name won't get substituted and bootstrapping will error for settings that require booleans or numbers (because "@ml.uri-lexicon" is not a valid boolean). It might seem to work for settings that take strings, but might not work as you expect. Define the property in build.properties, then override as needed in the {env}.properties files. 
+
 ## Indexes
 Examples are provided in ml-config.xml to help you define indexes. You can also run the following command, which will build and index based on your answers to a series of questions:
 
