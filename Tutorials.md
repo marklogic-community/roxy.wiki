@@ -39,9 +39,3 @@ I'm planning a series of videos that I'll post here as I get them done. [Playlis
 
 ## Roxy MVC
 * [Creating a MarkLogic Search Widget (video)](http://garyrusso.wordpress.com/2012/11/12/creating-a-marklogic-search-widget/) -- Gary Russo, 2012-11-12, Roxy ?, MarkLogic ?
-
-Tutorials I aspire to get around to ("plan" is too strong):
-
-* Setting up role-based security with Roxy
-* How do the properties files relate to each other (Where does my property go)?
-* Writing Unit Tests
