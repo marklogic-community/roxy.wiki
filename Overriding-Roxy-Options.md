@@ -33,3 +33,19 @@ declare variable $ROXY-OPTIONS :=
     &lt;/default-layouts&gt;
   &lt;/options&gt;;
 </pre>
+
+## Adding or Overriding mime types
+When making an MVC request (app-type = mvc or hybrid), the response type is based on the format of the request. For html, xml, json and text, the response type is the mime type associated with the format. For other formats, the response type is set to the format itself. If you want to override these types, or add additional formats with correct types, add a formats section to $ROXY-OPTIONS. 
+<pre>
+  &lt;options&gt;
+    &lt;formats&gt;
+      &lt;format name="foo" type="application/bar"/&gt;
+    &lt;/formats&gt;
+  &lt;/options&gt;;
+</pre>
+
+With these options in place, here are the response types for various formats:
+- xml: application/xml
+- foo: application/bar
+- my-format: my-format
+
