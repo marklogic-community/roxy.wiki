@@ -87,6 +87,7 @@ You can invoke your Roxy Unit Tests with the Deployer.
 The Roxy Deployer allows you to easily create code via a handful of scaffolding methods.
 
 ##Create Controller and View
+Requires: app-type = mvc or hybrid
 You can create a controller and view with Roxy Deployer.
 
 The syntax is as follows:
@@ -148,6 +149,7 @@ $roxy/src/app/views/users/new.json.xqy
 </pre>
 
 ##Create a Model
+Requires: app-type = mvc or hybrid
 You can create a model with Roxy Deployer.
 
 The syntax is as follows:
