@@ -1,7 +1,7 @@
 This section describes the quickest way to get started using Roxy.
 
 ### Assumptions
-* You have Ruby installed version 1.8.7 or greater.
+* You have Ruby installed version 1.9.3 or greater.
 * You already have one or more MarkLogic Servers running somewhere that you can access from your computer. If not, get it [here](http://community.marklogic.com/products).* 
 * You know the admin logon to your MarkLogic Server(s)
 
