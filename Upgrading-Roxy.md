@@ -19,14 +19,13 @@ Naturally, your application is under version control, so it will be easy to see 
 
 ## Copy files
 
-There are two files you might have changed that will get overwritten in this procedure. 
+There is one file you might have changed that will get overwritten in this procedure. 
 * deploy/app_specific.rb
-* src/app/config/config.xqy
 
 There are two simple ways to handle this. 
 
 1. Do the copy commands below, then use "$ git checkout deploy/app_specific.rb" to restore your version. 
-2. Make a copy of each of the two files, do the copy commands below, then copy your originals back into place. 
+2. Make a copy of app_specific.rb, do the copy commands below, then copy your original back into place. 
 
 Here are the steps:
 
@@ -39,7 +38,7 @@ Here are the steps:
     $ cp ~/git/roxy/CHANGELOG.mdown .
 
 ## Re-bootstrap
-You'll want to make sure that your updated code and configuration work completely. You can test by doing the following steps (I'm using the local environment to test): 
+For environments where you have a lot of data loaded, or that other people are using, there's no need to do anything further. However, with at least one environment, you'll want to make sure that your updated code and configuration work completely. You can test by doing the following steps (I'm using the local environment to test): 
 
     # THIS WILL FULLY REMOVE YOUR APP FROM MARKLOGIC -- SOURCE AND DATA
     $ ml local wipe
@@ -56,4 +55,4 @@ Once that works, deploy your modules, cpf (if necessary), content and test your 
 ## Troubleshooting
 
 * Verify that your configuration files didn't get stomped. 
-* The old version of the app might not have had the src/roxy/config/defaults.xqy, which is where some of the default configuration is now set up. Compare ~/git/roxy/src/app/config/config.xqy to your src/app/config/config.xqy. If your old version is old enough, you may need to manually revise your config.xqy to be like what's now distributed. 
+* For MVC and Hybrid apps, the old version of the app might not have had the src/roxy/config/defaults.xqy, which is where some of the default configuration is now set up. Compare ~/git/roxy/src/app/config/config.xqy to your src/app/config/config.xqy. If your old version is old enough, you may need to manually revise your config.xqy to be like what's now distributed. 
