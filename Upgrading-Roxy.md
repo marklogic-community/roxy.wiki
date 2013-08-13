@@ -1,5 +1,17 @@
 We continue to make improvements to Roxy. Every now and then, you may want to upgrade an existing Roxy-based project to the latest version of Roxy. This page is not intended to get you from any version of Roxy to any later version of Roxy, but should cover most cases. 
 
+As of 2013-08-13, the dev branch of Roxy (version 1.4) includes an upgrade command. You can check whether you have it in your project by running `$ ml -h` and looking for "upgrade". If you do have it, you can run an upgrade like this:
+
+    $ ml upgrade --branch=dev
+
+or
+
+    $ ml upgrade --branch=master
+
+**The assumptions described in the section below still hold. This command is an automated way of copying the files, as you would do manually using the procedure below.**
+
+Note that neither this command nor the procedure below removes files no longer used by Roxy. 
+
 ## Assumptions
 ### You are ready to copy
 I assume that you have
