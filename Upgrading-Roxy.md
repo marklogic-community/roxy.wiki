@@ -1,5 +1,6 @@
 We continue to make improvements to Roxy. Every now and then, you may want to upgrade an existing Roxy-based project to the latest version of Roxy. This page is not intended to get you from any version of Roxy to any later version of Roxy, but should cover most cases. 
 
+## Automatic Upgrades
 As of 2013-08-13, the dev branch of Roxy (version 1.4) includes an upgrade command. You can check whether you have it in your project by running `$ ml -h` and looking for "upgrade". If you do have it, you can run an upgrade like this:
 
     $ ml upgrade --branch=dev
@@ -11,6 +12,15 @@ or
 **The assumptions described in the section below still hold. This command is an automated way of copying the files, as you would do manually using the procedure below.**
 
 Note that neither this command nor the procedure below removes files no longer used by Roxy. 
+
+### My project doesn't have upgrade
+If your project's files predate this feature, you *may* be able to automatically upgrade by copying the following files into your project:
+
+* [deploy/lib/ml.rb](https://github.com/marklogic/roxy/raw/dev/deploy/lib/ml.rb)
+* [deploy/lib/Help.rb](https://github.com/marklogic/roxy/raw/dev/deploy/lib/Help.rb)
+* [deploy/lib/upgrader.rb](https://github.com/marklogic/roxy/raw/dev/deploy/lib/upgrader.rb)
+
+These files may or may not work with older versions of Roxy. Proceed with caution. 
 
 ## Assumptions
 ### You are ready to copy
@@ -29,7 +39,7 @@ Likewise, you should not have edited anything under src/roxy/.
 ### Git
 Naturally, your application is under version control, so it will be easy to see what changed and revert any accidents. 
 
-## Copy files
+## Manual Upgrade
 
 There is one file you might have changed that will get overwritten in this procedure. 
 * deploy/app_specific.rb
