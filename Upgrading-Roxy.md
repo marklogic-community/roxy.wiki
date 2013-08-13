@@ -9,7 +9,7 @@ or
 
     $ ml upgrade --branch=master
 
-**The assumptions described in the section below still hold. This command is an automated way of copying the files, as you would do manually using the procedure below.**
+**The assumptions described in the section below regarding version control and not having changed Roxy's files still hold. (You won't need a fresh copy of Roxy.) This command is an automated way of copying the files, as you would do manually using the procedure below.**
 
 Note that neither this command nor the procedure below removes files no longer used by Roxy. 
 
