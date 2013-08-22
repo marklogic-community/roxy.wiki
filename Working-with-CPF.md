@@ -60,17 +60,17 @@ A CPF domain targets files identified by a scope. There are three choices for th
 Just a quick note that CPF requires code used by the pipelines to be in a modules database (not on the filesystem). Note also that the CPF main modules can import library modules in the normal way, so you can put complex processing in a library module and write unit tests for it. 
 
 # Deploying
+Since the CPF configuration is dependent on certain modules, if this is your first time deploying a CPF configuration, you should deploy your modules first:
+
+    $ ml local deploy modules
+
 To deploy your CPF configuration, run the "deploy cpf" command:
 
     $ ml local deploy cpf
 
-Note that this deploys the configuration, but still requires the modules to be deployed to actually work. 
-
-    $ ml local deploy modules
 
 # Cleaning
 
 To remove your CPF configuration, run the "clean cpf" command. Note that this command will remove your CPF configuration from the targeted server, but will not change your configuration file. 
 
     $ ml local clean cpf
-
