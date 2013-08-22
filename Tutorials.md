@@ -1,6 +1,6 @@
 _As I get around to writing up tutorials or reviewing those made by others, I'll add them to this list. If you've written or know of a tutorial that should be listed here, let me know. You can also request tutorials through the GitHub ticketing system._
 
-I'm planning a series of videos that I'll post here as I get them done. [Playlist](https://www.youtube.com/playlist?list=PLThdqVZ99FdKGAmwDmPRObAJWa_i9rUQO)
+I'm planning a series of videos that I'll post here as I get them done. [Playlist](https://www.youtube.com/playlist?list=PLThdqVZ99FdKGAmwDmPRObAJWa_i9rUQO). Prioritization request count in parentheses. 
 
 * [Introduction to Roxy for MarkLogic](https://www.youtube.com/watch?v=ysX2okZVCQg): What is Roxy? Why use it? Where do I get it? 
 * [Getting Started](https://www.youtube.com/watch?v=mA7GC9_WeKs): What can the ml script do? What kinds of applications are supported? How do I get the script? How do I create a project? 
@@ -12,13 +12,13 @@ I'm planning a series of videos that I'll post here as I get them done. [Playlis
 * The REST API - extensions
 * Upgrading Roxy
 * Working with Application Builder
-* Unit Tesing
+* Unit Testing (+1)
 * Security
 * Content Processing Framework
 * Using Corb
-* MVC: Concepts
-* MVC: Controllers & Models
-* MVC: Views & Layouts
+* MVC: Concepts (+1)
+* MVC: Controllers & Models (+1)
+* MVC: Views & Layouts (+1)
 
 # Contributed
 
