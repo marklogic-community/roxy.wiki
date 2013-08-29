@@ -4,15 +4,15 @@ As of Roxy 1.4 (currently on the dev branch), you can use the --app-type paramet
 
 ## Application Types
 ### MVC
-    ml new my-app --app-type=mvc
+    ml new my-app --app-type=mvc --server-version=[version-number]
 This is the default kind of application. Use this to build a Roxy MVC application that does not use the MarkLogic REST API. URL rewriting is controlled by the Roxy rewriter. 
 
 ### REST
-    ml new my-app --app-type=rest
+    ml new my-app --app-type=rest --server-version=[version-number]
 This type of application uses the MarkLogic REST API but not MVC. With this type of application, you can use the deployer with Application Builder. The new application will not have anything under the src directory, but will have a rest-api directory. Add your source and put your REST API options under $project/rest-api. The deployer will put the options where they need to be. URL rewriting is controlled by the MarkLogic REST rewriter. 
 
 ### Hybrid
-    ml new my-app --app-type=hybrid
+    ml new my-app --app-type=hybrid --server-version=[version-number]
 The best of both worlds! With this application type, you can use the REST API and Roxy MVC together. URL rewriting is controlled by the Roxy rewriter. 
 
 ## Properties
