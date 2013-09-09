@@ -59,6 +59,13 @@ The key is to use the deploy/app_specific.rb file. (You don't need to know Ruby 
 
     end
 
+## How To Use It
+Custom build steps are implemented using Ruby functions. You can use these steps from the ml script, using the function names:
+
+    ml local create_view
+
+Note that these functions are used with an environment. 
+
 ## How It Works
 There are three key pieces you need to know to use this feature. 
 
@@ -91,4 +98,7 @@ defines a Ruby function. You can choose what to call the function, but the name 
 Note that Ruby, by convention, uses underscores to separate words. 
 
 Having declared the function, we need to add some XQuery code. The XQuery gets wrapped in %Q{ }.
+[TODO]
+
+### Specifying the Database Target
 [TODO]
