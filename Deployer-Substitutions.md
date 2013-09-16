@@ -1,5 +1,7 @@
 When you deploy modules or bootstrap, the Deploy tool will make substitutions. This is most frequently used for adjusting the configuration during bootstrapping, but can also be used to make some environment-specific changes in the source code itself. 
 
+Note that as of Roxy 1.5, properties will be substituted in the order returned by "ml {env} info" -- longer properties will match before shorter ones, fixing an earlier problem. 
+
 ## Bootstrap substitutions
 The deploy/*.properties files set up properties used to configure the app servers, databases and forests for your project. A simple example of this is the modules-root property. The deploy/ml-config.xml file includes this element, inside of the app-server definition you will use to access your application: 
 
