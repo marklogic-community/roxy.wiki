@@ -9,7 +9,7 @@ I'm planning a series of videos that I'll post here as I get them done. [Playlis
 * Deploying Code
 * Loading Data
 * The REST API - options and properties
-* The REST API - extensions
+* [The REST API - extensions](https://www.youtube.com/watch?v=hFBMY6FFp88)
 * Upgrading Roxy
 * Working with Application Builder
 * Unit Testing (+1)
