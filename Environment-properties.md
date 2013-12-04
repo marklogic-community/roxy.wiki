@@ -12,6 +12,11 @@ Suppose local, dev, and prod aren't enough and you'd like to add more environmen
 
     environments=local,dev,prod,your-env-here
 
+You also need to add a {env}-server property. If your environment is "int":
+
+    environments=local,dev,prod,int
+    int-server=intserver.my-domain.com
+
 ## Specific values
 The individual settings in the build.properties file have descriptive comments to clarify what those values are for. Note that you can use "${basedir}" and "${app-name}" in these values. basedir automatically refers to the directory in which the framework lives (parent of deploy, src). app-name is based on the app-name setting in the properties file, so you can use a setting to control other settings. For instance:
 
