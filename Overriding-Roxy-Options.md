@@ -29,7 +29,7 @@ declare variable $ROXY-OPTIONS :=
 declare variable $ROXY-OPTIONS :=
   &lt;options&gt;
     &lt;default-layouts&gt;
-      &lt;layout format="html"&gt;two-column&lt;/layout&gt;
+      &lt;layout format="html"&gt;three-column&lt;/layout&gt;
     &lt;/default-layouts&gt;
   &lt;/options&gt;;
 </pre>
