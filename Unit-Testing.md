@@ -13,8 +13,12 @@ Change the test-port to an open port, then run "ml {env} bootstrap". Then point 
 
     http://{server}:{test-port}/test/
 
+If you had already deployed your source code, you'll need to do so again to get the testing code in place:
+
+    ml {env} deploy modules
+
 ## Filename Conventions
-By convention, expect to create a test suite for a library module in your application. To get started, create a directory under src/test/suites/ named for your library module. 
+By convention, a test suite corresponds to a library module in your application. To get started, create a directory under src/test/suites/ named for your library module. 
 
 Inside your test suite, you can create four specially-named files: 
 * setup.xqy - This module will be run before each test in your suite. Here you might insert a document into the test database that each of your tests will modify. 
