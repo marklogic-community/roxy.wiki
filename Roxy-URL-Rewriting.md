@@ -155,51 +155,51 @@ This table describes the 7 different routes that automatically map to a resource
 <table>
   <tbody><tr>
     <th><span class="caps">HTTP</span> Verb </th>
-    <th>Path            </th>
-    <th>action </th>
-    <th>used for                                   </th>
+    <th>Path</th>
+    <th>action</th>
+    <th>used for</th>
   </tr>
   <tr>
     <td><span class="caps">GET</span>          </td>
-    <td>/photos           </td>
-    <td>index    </td>
-    <td>display a list of all photos                 </td>
+    <td>/photos</td>
+    <td>index</td>
+    <td>display a list of all photos</td>
   </tr>
   <tr>
-    <td><span class="caps">GET</span>          </td>
-    <td>/photos/new       </td>
-    <td>new      </td>
+    <td><span class="caps">GET</span></td>
+    <td>/photos/new</td>
+    <td>new</td>
     <td>return an <span class="caps">HTML</span> form for creating a new photo </td>
   </tr>
   <tr>
-    <td><span class="caps">POST</span>         </td>
-    <td>/photos           </td>
-    <td>create   </td>
-    <td>create a new photo                           </td>
+    <td><span class="caps">POST</span></td>
+    <td>/photos</td>
+    <td>create</td>
+    <td>create a new photo</td>
   </tr>
   <tr>
-    <td><span class="caps">GET</span>          </td>
-    <td>/photos/:id       </td>
-    <td>show     </td>
-    <td>display a specific photo                     </td>
+    <td><span class="caps">GET</span></td>
+    <td>/photos/:id</td>
+    <td>show</td>
+    <td>display a specific photo</td>
   </tr>
   <tr>
-    <td><span class="caps">GET</span>          </td>
-    <td>/photos/:id/edit  </td>
-    <td>edit     </td>
-    <td>return an <span class="caps">HTML</span> form for editing a photo      </td>
+    <td><span class="caps">GET</span></td>
+    <td>/photos/:id/edit</td>
+    <td>edit</td>
+    <td>return an <span class="caps">HTML</span> form for editing a photo</td>
   </tr>
   <tr>
-    <td><span class="caps">PUT</span>          </td>
-    <td>/photos/:id       </td>
-    <td>update   </td>
-    <td>update a specific photo                      </td>
+    <td><span class="caps">PUT</span></td>
+    <td>/photos/:id</td>
+    <td>update</td>
+    <td>update a specific photo</td>
   </tr>
   <tr>
-    <td><span class="caps">DELETE</span>       </td>
-    <td>/photos/:id       </td>
-    <td>destroy  </td>
-    <td>delete a specific photo                      </td>
+    <td><span class="caps">DELETE</span></td>
+    <td>/photos/:id</td>
+    <td>destroy</td>
+    <td>delete a specific photo</td>
   </tr>
 </tbody></table>
 
@@ -208,6 +208,7 @@ To create a resource for photos in Roxy simple edit `src/app/config/config.xqy` 
 (: this goes in src/app/config/config.xqy :)
 
 import module namespace def = "http://marklogic.com/roxy/defaults" at "/roxy/config/defaults.xqy";
+
 declare namespace rest = "http://marklogic.com/appservices/rest";
 
 ...
@@ -223,7 +224,11 @@ declare variable $c:ROXY-ROUTES :=
 Now you need to edit your `src/app/controllers/photos.xqy` controller to support the following methods:
 
 <pre>
-(: this goes in src/app/controlles/photos.xqy :)
+(: this goes in src/app/controllers/photos.xqy :)
+
+xquery version "1.0-ml";
+
+module namespace c = "http://marklogic.com/roxy/controller/photos";
 
 declare function c:index()
 {
