@@ -46,6 +46,8 @@ For instance:
     app-modules-db=filesystem
     modules-root=/home/dcassel/git/roxy
 
+Note that if you work on the filesystem, Roxy does not do in-code substitutions (see section above). We recommend using modules databases for remote systems, to make backups and other maintenance tasks easier.
+
 ##Erasing deployed source code
 You can remove all the code from your modules database with a single command. Be warned that this is potentially destructive in the wrong hands.
 
