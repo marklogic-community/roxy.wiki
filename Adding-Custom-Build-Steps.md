@@ -102,3 +102,20 @@ Having declared the function, we need to add some XQuery code. The XQuery gets w
 
 ### Specifying the Database Target
 [TODO]
+
+## Supplementing existing Commands
+In addition to adding new commands, you can make the existing commands do extra steps. Suppose you want the "deploy content" command to do something extra. Add this to deploy/app_specific.rb:
+
+    alias_method :original_deploy_content, :deploy_content
+    def deploy_content
+      original_deploy_content
+    
+      execute_query(%Q{
+        (: put your xquery here :)
+      },
+      :db_name => @properties["ml.app-name"])
+    end
+
+This “overrides” deploy content. You can call it with:
+
+    ./ml {env} deploy content
