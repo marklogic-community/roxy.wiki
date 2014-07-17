@@ -191,6 +191,7 @@ This “overrides” deploy content. You can call it with:
     end
 
 ### Creating Plain Triggers
+In this example, the "deploy modules" command gets overridden so that in addition to its default behavior, the command will also deploy some triggers. If you do this, you'd probably want to similarly override "clean modules". 
 
     class ServerConfig
       alias_method :original_deploy_modules, :deploy_modules
@@ -241,7 +242,14 @@ This “overrides” deploy content. You can call it with:
               fn:false()
             )
           },
-          :app_name => @properties["ml.app-name"]
+          { :app_name => @properties["ml.app-name"] }
         )
       end
     end
+
+Note that as written, the triggers are deployed to the modules database. To deploy it to your Triggers database, you can add this at the end, near :app-name --
+
+    { 
+      :app_name => @properties["ml.app-name"],
+      :db_name => @properties["ml.triggers-db"]
+    }
