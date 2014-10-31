@@ -11,7 +11,7 @@ Roxy uses a Ruby gem called Warbler to package the jar. To get started you need 
   `$ gem install warbler`
 
 ### Create Jar
-1. `$ml jar`
+`$ ml jar`
 
 If everything goes well you should get a jar version or Roxy called roxy.jar.
 
