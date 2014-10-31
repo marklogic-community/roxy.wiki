@@ -21,7 +21,8 @@ Use the Jar file just as you would use Roxy but with a few extra bits to make it
 `$ java -jar roxy.jar {normal roxy arguments}`
 
 #### Example
-**Bootstrap**
-Roxy: `$ ml local bootstrap`
+**Bootstrap**  
 
-Roxy Jar: `$ java -jar roxy.jar local bootstrap`
+**Roxy**: `$ ml local bootstrap`
+
+**Roxy Jar**: `$ java -jar roxy.jar local bootstrap`
