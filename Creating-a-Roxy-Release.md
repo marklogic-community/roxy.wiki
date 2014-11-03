@@ -19,3 +19,15 @@
 1. `$ git checkout master`
 1. `$ git merge 1-7-0`
 
+### Build Roxy.jar
+1. Install jruby
+1. Install the warbler gem `$ gem install warbler`
+1. Create the jar `$ ./ml jar`
+
+### Create a Release using Github
+1. Make sure to upload the roxy.jar binary
+
+### Tell the world
+1. Send a tweet
+1. Tell Dave Cassel to announce to the community
+1. Send an announcement email to the mailing list
