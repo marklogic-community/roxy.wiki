@@ -18,6 +18,8 @@ After running "ml dev deploy modules", this line will become:
 
     declare variable $c:ENV := "dev";
 
+Note that this feature requires using a modules database, not the filesystem. 
+
 ## Custom properties
 Besides the properties already in the deploy/*.properties files, you can add your own. Suppose that your application will make calls to another service. Rather than hard-coding the service URL, set up a property. That way you can call different versions of the service from different environments:
 
