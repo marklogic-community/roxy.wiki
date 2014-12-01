@@ -18,6 +18,7 @@
 ### Merge to master
 1. `$ git checkout master`
 1. `$ git merge 1-7-0`
+1. `$ git push origin master`
 
 ### Build Roxy.jar
 1. Install jruby
