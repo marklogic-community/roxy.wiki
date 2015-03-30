@@ -96,3 +96,60 @@ When loading data you
  
 ## Unit Testing Patterns
 * [Testing functions that change the database](https://github.com/marklogic/roxy/wiki/Transactional-Unit-Tests)
+
+# Testing with Server-side JavaScript
+
+Roxy can unit test XQuery with XQuery, SJS with XQuery, and SJS with SJS. No testing XQuery with SJS yet. The examples below assume that /lib/simple.sjs exports a function called addOne(). 
+
+    module.exports = {
+      addOne: addOne
+    };
+
+    function addOne(value) {
+      return value + 1;
+    }
+
+## Test Server-side JavaScript with XQuery
+
+You can write unit tests in XQuery to test code written in JavaScript. The one tricky part is that you can't import an .sjs module (such as the code you want to test) in XQuery. You can use [xdmp:javascript-eval()](https://docs.marklogic.com/xdmp:javascript-eval) to get around this. 
+
+    xquery version "1.0-ml";
+
+    import module namespace test="http://marklogic.com/roxy/test-helper" at "/test/test-helper.xqy";
+
+    let $actual := xdmp:javascript-eval(
+      "var simple = require ('/lib/simple.sjs');
+
+       simple.addOne(1);")
+
+    return (
+      test:assert-equal(2, $actual)
+    )
+
+This is very similar overall to testing XQuery with XQuery, except that generating the $actual response happens in an eval. 
+
+## Testing Server-side JavaScript with Server-side JavaScript
+
+There are a couple differences when using SJS to test SJS code. Below is an example. 
+
+    var test = require('/test/test-helper.xqy');
+    var simple = require('/lib/simple.sjs');
+
+    (function addOnePlusOne() {
+      var actual = simple.addOne(1);
+      return [
+        test.assertEqual(2, actual),
+        test.assertNotEqual(5, actual)
+      ];
+    })();
+
+    (function addOnePlusTwo() {
+      var actual = simple.addOne(2);
+      test.assertEqual(3, actual);
+    })();
+
+We use `require` to import both the XQuery library module with the testing functions and the SJS module that defines the function we want to test. 
+
+Two things to note: first, wrap your tests in [Immediately Invoked Function Expressions](http://en.wikipedia.org/wiki/Immediately-invoked_function_expression), or else call them explicitly after defining them. Although a function name is not technically necessary in an IIFE, it's useful when looking at the stack trace if a test fails. 
+
+Second, as with XQuery-based tests, you must return the results of the assert functions in order to get test counts. If you use more than one assert with a test, put them in an array. 
