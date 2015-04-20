@@ -16,22 +16,27 @@ Roxy doesn't currently support this operation out of the box. Luckily it's super
 
   # this method replaces the original intitialize
   def initialize(options)
-    # it's super important to call the original
-    original_init(options)
+    
+    properties = options[:properties]
 
-    #now you can add or set any property you like by accessing it from the OS environment
+    # now you can add or set any property you like by accessing it from the OS environment
     # note how I put the if at the end. That means it only sets the property if the env variable is legit.
-    @properties['ml.server'] = ENV['my_server'] if ENV['my_server']
+    properties['ml.server'] = ENV['my_server'] if ENV['my_server']
 
     # you can even get tricky and use the current roxy environment (local, dev, prod)
-    if @environment == "local"
-      @properties['ml.important-password'] = ENV['local_password']
-    elsif @environment == "prod"
-      @properties['ml.important-password'] = ENV['prod_password']
+    environment = properties["environment"]
+    if environment == "local"
+      properties['ml.important-password'] = ENV['local_password']
+    elsif environment == "prod"
+      properties['ml.important-password'] = ENV['prod_password']
     end
 
     # although I would probably write the above like so instead:
-    @properties['ml.important-password'] = ENV["#{@environment}_password"]
+    environment = properties["environment"]
+    properties['ml.important-password'] = ENV["#{environment}_password"]
+
+    # it's super important to call the original init last
+    original_init(options)
   end
 ```
 
