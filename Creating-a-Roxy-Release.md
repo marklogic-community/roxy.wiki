@@ -14,11 +14,19 @@
 ### Merge to dev
 1. `$ git checkout dev`
 1. `$ git merge 1-7-0`
+1. `$ git push origin dev`
 
 ### Merge to master
 1. `$ git checkout master`
 1. `$ git merge 1-7-0`
 1. `$ git push origin master`
+
+### Update the version.txt file on dev
+1. `$ git checkout dev`
+1. update version.txt to ${nextversion}-dev ex: 1.7.3-dev
+1. `$ git add version.txt`
+1. `$ git commit -m "updating version in dev"`
+1. `$ git push origin dev`
 
 ### Build Roxy.jar
 1. Install jruby
