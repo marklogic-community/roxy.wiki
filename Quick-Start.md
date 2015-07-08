@@ -30,7 +30,6 @@ This section describes the quickest way to get started using Roxy.
   # Specify the server(s) you wish to deploy to here. This tutorial assumes you are using localhost.
   local-server=localhost
   #dev-server=
-  #cert-server=
   #prod-server=
   </pre>
   
