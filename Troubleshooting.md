@@ -13,3 +13,16 @@ Bootstrap worked fine, but when I run deploy modules I this:
     Roxy::Http : request failure count: 1, exception: #<Errno::ECONNABORTED: An established connection was aborted by the software in your host machine.>
 
 Bootstrap and deploy use different ports. Most likely, the XCC port you specified in build.properties is blocked by a firewall. Check the firewall configuration to see whether the ports for your XCC and HTTP app servers are both open. If the XCC port is blocked and won't be opened, you'll need to push the project to the server and deploy from there. 
+
+## Windows issues
+
+### Filenames with uncommon characters
+
+Some people have had issues loading files with Japanese Kanji in the filename on Windows (10) environments with (US) English language settings.
+
+Solution for Windows 10:
+
+1. Type **Region** in the start menu. If that doesn't work navigate to `Control Panel\All Control Panel Items\Language\Advanced settings` and then press **"Apply language settings for to the welcome screen ...."**
+2. Under **Language for non-Unicode programs** press **Change system locale...**
+3. Select the language of the filenames causing the ingestion issue. Note this will cause *require a restart* and afterwards the command prompt may show weird characters instead of the standard \
+4. Attempt to reload content. If you get a 400 error about a blank file then you may have picked the wrong language. If the load fails for another reason try starting command prompt by running `cmd /u`
