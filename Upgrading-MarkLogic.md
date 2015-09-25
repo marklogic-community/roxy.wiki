@@ -10,4 +10,10 @@ Best practice is to [upgrade Roxy itself first](https://github.com/marklogic/rox
   - For --app-type=hybrid, see the fix suggested in [issue #416](https://github.com/marklogic/roxy/issues/416) 
   - --app-type=mvc is not affected by this change
 - Remove `error-format` from rest-api/config/properties.xml
+- For rest or hybrid applications, you may need to specify update mode for POST functions in REST extensions. MarkLogic 8.0-2+ defaults POST functions to query mode. If your function makes any changes to the database, you will get an `XDMP-UPDATEFUNCTIONFROMQUERY` error. Fix this by adding `%rapi:transaction-mode("update") to XQuery extensions. 
+
+    declare 
+    %roxy:params("")
+    %rapi:transaction-mode("update")
+    function yourNSAlias:post(
 
