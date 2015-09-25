@@ -1,4 +1,4 @@
-When you upgrade the version of MarkLogic that a project is deployed to, you may need to make some changes to your Roxy configuration. 
+When you upgrade the version of MarkLogic that a project is deployed to, you may need to make some changes to your Roxy configuration. This wiki shows Roxy-specific changes that you'll need to address. Note that MarkLogic itself may require other changes, such as the [difference in how JSON is handled between MarkLogic 7 and MarkLogic 8](http://docs.marklogic.com/guide/relnotes/chap4#id_92312).
 
 Best practice is to [upgrade Roxy itself first](https://github.com/marklogic/roxy/wiki/Upgrading-Roxy), make sure it works, then upgrade MarkLogic and make the necessary adjustments. 
 
