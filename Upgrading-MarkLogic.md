@@ -9,4 +9,5 @@ Best practice is to [upgrade Roxy itself first](https://github.com/marklogic/rox
   - Make the following property change for --app-type=rest applications: `url-rewriter=/MarkLogic/rest-api/rewriter.xml`
   - For --app-type=hybrid, see the fix suggested in [issue #416](https://github.com/marklogic/roxy/issues/416) 
   - --app-type=mvc is not affected by this change
+- Remove `error-format` from rest-api/config/properties.xml
 
