@@ -4,6 +4,7 @@ Best practice is to [upgrade Roxy itself first](https://github.com/marklogic/rox
 
 ## Upgrading from ML7 to ML8
 
+- change the `server-version` property from 7 to 8
 - In MarkLogic 8, [REST API instances must use the declarative rewriter](http://docs.marklogic.com/guide/relnotes/chap4#id_43618). 
   - Make the following property change for --app-type=rest applications: `url-rewriter=/MarkLogic/rest-api/rewriter.xml`
   - For --app-type=hybrid, see the fix suggested in [issue #416](https://github.com/marklogic/roxy/issues/416) 
