@@ -1,6 +1,6 @@
 Roxy is meant to work across multiple versions of MarkLogic. 
 
-- MarkLogic 8: actively tested and used. There may be features that are not yet fully supported. If you find one, please report it. 
+- MarkLogic 8: actively tested and used. There may be MarkLogic features that are not yet fully supported. If you find one, please report it. 
 - MarkLogic 7: actively tested and used. Report bugs if you find them. 
 - MarkLogic 6: actively tested and used. Report bugs if you find them. 
 
