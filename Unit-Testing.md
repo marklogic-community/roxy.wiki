@@ -3,6 +3,8 @@ The Roxy framework includes a unit testing component. Unit testing typically pro
 1. Good tests give you confidence that your code does what you think it does
 2. Tests show other developers how you expect your code will be used
 
+If you're working with --app-type=rest, then take a look at [Unit Testing REST applications](https://github.com/marklogic/roxy/wiki/Unit-Testing-REST-applications) after reading this wiki. 
+
 ## Configuring and Seeing tests
 To create a test app-server, make sure you have these two properties un-commented in deploy/build.properties:
 
