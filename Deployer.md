@@ -25,6 +25,19 @@ You can "uninstall" your application from a MarkLogic server with Roxy Deployer.
 > ml dev wipe
 </pre>
 
+##Specifying what to bootstrap or wipe
+It is possible to select to only bootstrap or wipe specific parts of a configuration using the --apply-changes option. Valid options include all, ssl, privileges, external-security, credentials, mimetypes, groups, amps, tasks, indexes, users, roles, databases, forests and appservers .
+
+**Example of selective bootstrapping**
+<pre>
+./ml local bootstrap --apply-changes=indexes,users,roles
+</pre>
+
+**Example of selective wiping**
+<pre>
+./ml local wipe --apply-changes=databases,forests,appservers
+</pre>
+
 ##Deploying source code
 You can deploy your XQuery modules to a MarkLogic modules database. By default, all files under $roxy/src are deployed except for test files. Test files are only deployed if you have a test environment configured and only for non-production environments.
 
