@@ -26,7 +26,7 @@ You can "uninstall" your application from a MarkLogic server with Roxy Deployer.
 </pre>
 
 ##Specifying what to bootstrap or wipe
-It is possible to select to only bootstrap or wipe specific parts of a configuration using the --apply-changes option. Valid options include all, ssl, privileges, external-security, credentials, mimetypes, groups, amps, tasks, indexes, users, roles, databases, forests and appservers .
+It is possible to select to only bootstrap or wipe specific parts of a configuration using the "--apply-changes" option. Valid options include all, ssl, privileges, external-security, credentials, mimetypes, groups, amps, tasks, indexes, users, roles, databases, forests and appservers .
 
 **Example of selective bootstrapping**
 <pre>
