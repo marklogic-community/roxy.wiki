@@ -23,10 +23,10 @@ If you had already deployed your source code, you'll need to do so again to get 
 By convention, a test suite corresponds to a library module in your application. To get started, create a directory under src/test/suites/ named for your library module. 
 
 Inside your test suite, you can create four specially-named files: 
-* setup.xqy - This module will be run before each test in your suite. Here you might insert a document into the test database that each of your tests will modify. 
-* teardown.xqy - This module will run after each test in your suite. You might use this module to remove the document inserted by setup.xqy. 
-* suite-setup.xqy - Run once when your suite is started. You can use this to insert some data that will not be modified over the course of the suite's tests. 
-* suite-teardown.xqy - Run once when your suite is finished, to clean up after the suite's tests. 
+* `setup.xqy`/`setup.sjs` - This module will be run before each test in your suite. Here you might insert a document into the test database that each of your tests will modify. 
+* `teardown.xqy`/`teardown.sjs` - This module will run after each test in your suite. You might use this module to remove the document inserted by `setup.xqy`/`setup.sjs`. 
+* `suite-setup.xqy`/`suiteSetup.sjs` - Run once when your suite is started. You can use this to insert some data that will not be modified over the course of the suite's tests. 
+* `suite-teardown.xqy`/`suiteTeardown.sjs` - Run once when your suite is finished, to clean up after the suite's tests. 
 
 You create your test modules in the test suite directory. Typically, a module has responsibility for testing a particular function. 
 
@@ -40,10 +40,10 @@ As an example, consider a hypothetical library module that converts Comma Separa
 * suites/csv-lib/suite-teardown.xqy
 * suites/csv-lib/test-data/td.xqy
 
-Why put test data into a separate module and not into suite-setup.xqy? Because this way, setup, teardown and the test(s) can all refer to the same data source, making it easier to update the tests. 
+Why put test data into a separate module and not into `suite-setup.xqy`/`suiteSetup.sjs`? Because this way, setup, teardown and the test(s) can all refer to the same data source, making it easier to update the tests. 
 
 ## Assert Functions
-The testing component has a helper library that provides several assert functions:
+The testing component has a [helper library](https://github.com/marklogic/roxy/blob/master/src/test/test-helper.xqy) that provides several assert functions:
 * assert-true($supposed-truths as xs:boolean\*)
 * assert-true($supposed-truths as xs:boolean\*, $msg as item()\*)
 * assert-false($supposed-falsehoods as xs:boolean\*)
