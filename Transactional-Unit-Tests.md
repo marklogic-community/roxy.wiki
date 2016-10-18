@@ -61,7 +61,10 @@ In a nutshell, you'll use four transactions (three semicolons) within your test 
     try {
       test:assert-exists(fn:doc("/test1.xml")/doc/meta/tags/tag[./text() = "tag1"])
     } catch ($e) {
-      xdmp:log("tag:add() verification threw an exception: " || xdmp:quote($e))
+      if (fn:matches($e/error:name, "ASSERT-.*-FAILED")) then
+        xdmp:rethrow()
+      else
+        xdmp:log("tag:add() verification threw an exception: " || xdmp:quote($e))
     }
 
     ;
@@ -69,4 +72,7 @@ In a nutshell, you'll use four transactions (three semicolons) within your test 
     (: teardown :)
     xdmp:document-delete("/test1.xml")
 
-Note the try/catches in the test and verify stages. The reason for these is that if an exception were thrown and not caught, the teardown section would not get run, polluting your test database with something that's not supposed to be there. 
+Note the try/catches in the test and verify stages. The reason for these is that if an exception were thrown and not caught, the teardown section would not get run, polluting your test database with something that's not supposed to be there. If one of the assertions fails, that will trigger an exception. If the exception is a failed assertion, we need to rethrow to make sure the results get counted. Otherwise, everything can look okay even when there is a failing test. 
+
+*Note from Dave Cassel: this second approach can be a bit error prone, with mistakes leading to quietly failing tests. Based on that, I'd use the first approach whenever possible.*
+
