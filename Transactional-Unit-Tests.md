@@ -59,7 +59,7 @@ In a nutshell, you'll use four transactions (three semicolons) within your test 
     import module namespace test="http://marklogic.com/roxy/test-helper" at "/test/test-helper.xqy";
 
     try {
-      test:assert-exists(fn:doc("/test1.xml")/doc/meta/tags/tag[./text() = "tag1"]`
+      test:assert-exists(fn:doc("/test1.xml")/doc/meta/tags/tag[./text() = "tag1"])
     } catch ($e) {
       xdmp:log("tag:add() verification threw an exception: " || xdmp:quote($e))
     }
