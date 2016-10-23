@@ -2,7 +2,7 @@ The Roxy framework includes a unit testing component. Unit testing provides seve
 
 * Good tests give you confidence that your code does what you think it does
 * Tests show other developers how you expect your code will be used.
-* Testing ensures that new code does reintroduce old bugs
+* Testing ensures that new code does not reintroduce old bugs
 * Unit tests allow you to easily automate the tedious job of careful testing
 
 If you're working with --app-type=rest, then take a look at [Unit Testing REST applications](https://github.com/marklogic/roxy/wiki/Unit-Testing-REST-applications) after reading this wiki. 
