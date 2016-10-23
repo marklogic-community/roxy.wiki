@@ -1,17 +1,29 @@
-The Roxy framework includes a unit testing component. Unit testing typically provides two main benefits:
+The Roxy framework includes a unit testing component. Unit testing provides several benefits:
 
-1. Good tests give you confidence that your code does what you think it does
-2. Tests show other developers how you expect your code will be used
+* Good tests give you confidence that your code does what you think it does
+* Tests show other developers how you expect your code will be used.
+* Testing ensures that new code does reintroduce old bugs
+* Unit tests allow you to easily automate the tedious job of careful testing
 
 If you're working with --app-type=rest, then take a look at [Unit Testing REST applications](https://github.com/marklogic/roxy/wiki/Unit-Testing-REST-applications) after reading this wiki. 
 
 ## Configuring and Seeing tests
-To create a test app-server, make sure you have these two properties un-commented in deploy/build.properties:
+Three options are available to you to configure your unit tests which you will find in deploy/build.properties:
 
     test-content-db=${app-name}-content-test
+    test-modules-db=${app-name}-module
     test-port=8042
+    do-not-deploy-tests=
 
-Change the test-port to an open port, then run "ml {env} bootstrap". Then point your browser to 
+`test-content-db` defines the content database that tests will run against. If not defined, you cannot use unit testing. You may point it to an existing database if you like.
+
+`test-modules-db` defines the modules database that tests will run against. If not defined, the modules database for your application will be used. When defined, modules related to unit testing will only be deployed to this modules database.
+
+`test-port` defines the modules database that tests will run against. If not defined, you cannot use unit testing. You may point it to an existing appserver only if your unit tests will use the same databases as that existing appserver.
+
+`do-not-deploy-tests` allows you to define a comma separated list such as `stage,prod` of environments which unit testing will not be deployed to.
+
+The minimal configuration you need to define to make unit testing work is to define `test-content-db` and `test-port`. Once these two properties are defined, point your browser to: 
 
     http://{server}:{test-port}/test/
 
