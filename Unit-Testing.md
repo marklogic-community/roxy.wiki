@@ -8,12 +8,12 @@ The Roxy framework includes a unit testing component. Unit testing provides seve
 If you're working with --app-type=rest, then take a look at [Unit Testing REST applications](https://github.com/marklogic/roxy/wiki/Unit-Testing-REST-applications) after reading this wiki. 
 
 ## Configuring and Seeing tests
-Three options are available to you to configure your unit tests which you will find in deploy/build.properties:
+Several options are available to you to configure your unit tests, some of which you will find commented out in deploy/build.properties:
 
-    test-content-db=${app-name}-content-test
-    test-modules-db=${app-name}-module
-    test-port=8042
-    do-not-deploy-tests=
+    test-content-db
+    test-modules-db
+    test-port
+    do-not-deploy-tests
 
 `test-content-db` defines the content database that tests will run against. If not defined, you cannot use unit testing. You may point it to an existing database if you like.
 
