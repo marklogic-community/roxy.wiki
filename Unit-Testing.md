@@ -17,7 +17,7 @@ Several options are available to you to configure your unit tests, some of which
 
 `test-content-db` defines the content database that tests will run against. If not defined, you cannot use unit testing. You may point it to an existing database if you like.
 
-`test-modules-db` defines the modules database that tests will run against. If not defined, the modules database for your application will be used. When defined, modules related to unit testing will only be deployed to this modules database.
+`test-modules-db` defines the modules database that tests will run against. If not defined, the modules database for your application will be used. When defined, modules related to unit testing will only be deployed to this test modules database.
 
 `test-port` defines the modules database that tests will run against. If not defined, you cannot use unit testing. You may point it to an existing appserver only if your unit tests will use the same databases as that existing appserver.
 
