@@ -13,7 +13,14 @@ This type of application uses the MarkLogic REST API but not MVC. With this type
 
 ### Hybrid
     ml new my-app --app-type=hybrid --server-version=[version-number]
-The best of both worlds! With this application type, you can use the REST API and Roxy MVC together. URL rewriting is controlled by the Roxy rewriter. 
+
+_Don't use this. It's a crutch from when the REST API was introduced. Choose REST, MVC, or bare instead._
+With this application type, you can use the REST API and Roxy MVC together. URL rewriting is controlled by the Roxy rewriter. 
+
+### Bare
+    ml new my-app --app-type=bare --server-verion=[version-number]
+
+An application that uses neither the REST API nor the Roxy MVC framework. Use this to deploy applications where you're providing your own application structure. 
 
 ## Properties
 Activate the REST API settings by specifying the application type, using the app-type property. You'll find it set in deploy/default.properties (as always, don't change it there; copy it to deploy/build.properties to override it). Set the value to "mvc" (the default), "rest", or "hybrid". 
