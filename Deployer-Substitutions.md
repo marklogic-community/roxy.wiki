@@ -10,7 +10,7 @@ The deploy/*.properties files set up properties used to configure the app server
 The Deploy tool sees this in the configuration and replaces "@ml.modules-root" with the value given in the properties file. (It will use the value in build.properties unless the setting is overridden in an environment-specific properties file.) You can use properties defined in the deploy/*.properties files in ml-config.xml, pipeline-config.xml (if you're using CPF) as well as in the properties files themselves. 
 
 ## Using properties in source code
-Roxy provides an XQuery configuration module in src/app/config/config.xqy. The Roxy Deploy tool will look for substitutions there as well. For example, suppose you want your source code to know what environment it's running it. This will do it: 
+Roxy provides an XQuery configuration module in src/app/config/config.xqy. The Roxy Deploy tool will look for substitutions there as well. For example, suppose you want your source code to know what environment it's running in. This will do it: 
 
     declare variable $c:ENV := "@ml.environment";
 
