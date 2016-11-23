@@ -26,3 +26,7 @@ Use the Jar file just as you would use Roxy but with a few extra bits to make it
 **Roxy**: `$ ml local bootstrap`
 
 **Roxy Jar**: `$ java -jar roxy.jar local bootstrap`
+
+#### Troubleshooting
+
+If the Jar throws an error about app_specific not being found, you built it with the wrong version of warbler.
