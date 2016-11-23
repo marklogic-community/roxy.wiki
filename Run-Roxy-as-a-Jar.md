@@ -7,8 +7,8 @@ Roxy uses a Ruby gem called Warbler to package the jar. To get started you need 
 
 1. Install [JRuby](http://jruby.org)  
   You should consider using a tool like [RVM](http://rvm.io) or [RBEnv](https://github.com/sstephenson/rbenv) to manage your Ruby versions
-1. Install the Warbler gem:  
-  `$ gem install warbler`
+1. Install and use this version of the Warbler gem:  
+  `$ gem install warbler -v 1.4.9`
 
 ### Create Jar
 `$ ml jar`
