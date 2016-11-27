@@ -3,11 +3,9 @@ Roxy can be packaged up as a Java Jar file and run in environments where Ruby is
 
 ## Creating the Jar file
 ### Prerequisites
-Roxy uses a Ruby gem called Warbler to package the jar. To get started you need to install some dependencies.
+Roxy uses a Ruby gem called Warbler to package the jar.
 
-1. Install [JRuby](http://jruby.org)  
-  You should consider using a tool like [RVM](http://rvm.io) or [RBEnv](https://github.com/sstephenson/rbenv) to manage your Ruby versions
-1. Install and use this version of the Warbler gem:  
+Install and use this version of the Warbler gem:  
   `$ gem install warbler -v 1.4.9`
 
 ### Create Jar
