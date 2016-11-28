@@ -8,4 +8,6 @@ Older versions of MarkLogic are no longer supported. This means that bugs specif
 
 Your properties will need to specify which version of MarkLogic you are using. Set the "server-version" property accordingly, typically in deploy/build.properties. 
 
-server-version=8
+    server-version=8
+
+_Note: "Supported" means that people who work on Roxy will try to address problems that found as they have time to do so. We cannot commit to fixing any particular problem, or to doing so in a particular timeframe._
