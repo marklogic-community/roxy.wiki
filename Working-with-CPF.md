@@ -1,5 +1,11 @@
 MarkLogic's Content Processing Framework lets you set up a state transition graph, where a series of pipelines are run against documents. CPF manages documents moving through the pipelines so that your application doesn't have to. This page describes how to use Roxy to set up and deploy CPF. See [MarkLogic's CPF documentation](http://docs.marklogic.com/guide/cpf) for full details. 
 
+## Triggers Database
+
+You must configure a triggers database to deploy CPF. **Note that "clean triggers" will remove ALL triggers from the specified triggers database.** You should set up a database specifically for your application's triggers, not use the provided Triggers database. 
+
+Specify the triggers database with the `triggers-db` property in build.properties. 
+
 # Initialization
 
 Roxy's CPF configuration depends on one file: deploy/pipeline-config.xml. To create this file, run this command:
