@@ -13,49 +13,54 @@ To give it a different name, you can override this setting in build.properties.
 
 The app-role's initial configuration is provided in ml-config.xml. Here are examples of adding more details to the default role configuration: 
 
-    <sec:role>
-      <sec:role-name>@ml.app-role</sec:role-name>
-      <sec:description>A role for users of the @ml.app-name application</sec:description>
-      <sec:role-names>
-        <sec:role-name>some-role</sec:role-name>
-      </sec:role-names>
-      <sec:permissions>
-        <sec:permission>
-          <sec:role-name>some-role</sec:role-name>
-          <sec:capability>read</sec:capability>
-        </sec:permission>
-      </sec:permissions>
-      <sec:collections>
-        <sec:collection>junk</sec:collection>
-      </sec:collections>
-      <sec:privileges>
-        <sec:privilege>
-          <sec:privilege-name>xdmp:add-response-header</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>unprotected-uri</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>user-get-roles</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>xdmp:eval</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>xdmp:eval-in</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>xdmp:invoke</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>xdmp:invoke-in</sec:privilege-name>
-        </sec:privilege>
-        <sec:privilege>
-          <sec:privilege-name>xdmp:value</sec:privilege-name>
-        </sec:privilege>
-      </sec:privileges>
-    </sec:role>
-You can additional sec:role elements to define more roles. 
+```xml
+  <roles xmlns="http://marklogic.com/xdmp/security">
+    <role>
+      <role-name>@ml.app-role</role-name>
+      <description>A role for users of the @ml.app-name application</description>
+      <role-names>
+        <role-name>some-role</role-name>
+      </role-names>
+      <permissions>
+        <permission>
+          <role-name>some-role</role-name>
+          <capability>read</capability>
+        </permission>
+      </permissions>
+      <collections>
+        <collection>junk</collection>
+      </collections>
+      <privileges>
+        <privilege>
+          <privilege-name>xdmp:add-response-header</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>unprotected-uri</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>user-get-roles</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>xdmp:eval</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>xdmp:eval-in</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>xdmp:invoke</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>xdmp:invoke-in</privilege-name>
+        </privilege>
+        <privilege>
+          <privilege-name>xdmp:value</privilege-name>
+        </privilege>
+      </privileges>
+    </role>
+  </roles>
+```
+
+You can additional role elements to define more roles. 
 
 ## Users
 In an application with application-layer security, you will need to select a default user. Choosing admin effectively turns off security. You can use the built-in "nobody" user, but you might need a different set of privileges. Rather than potentially affecting other applications on the server, it's better to set up your own roles and create your own user. The default user is set in build.properties:
