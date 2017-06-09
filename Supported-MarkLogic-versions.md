@@ -11,3 +11,25 @@ Your properties will need to specify which version of MarkLogic you are using. S
     server-version=8
 
 _Note: "Supported" means that people who work on Roxy will try to address problems that found as they have time to do so. We cannot commit to fixing any particular problem, or to doing so in a particular timeframe._
+
+## Legacy support
+
+Even though Roxy no longer officially supports older MarkLogic versions, it used to do so in the past. We have tried to trace back the latest version running against them:
+
+### MarkLogic 6
+
+Latest code base contains references to the rest-extension-user role, which was introduced in MarkLogic 7. Those changes were introduced in v1.7.1. So, for MarkLogic 6 you will need to use:
+
+- v1.7.0 or less
+
+A few quick tests seem to confirm v1.7.0 to work against MarkLogic 6
+
+### MarkLogic 5
+
+Despite the fact that MarkLogic 5 does not support REST-api app-servers yet, it seems possible to use v1.7.0 for MarkLogic 5 too. Just don't select app-type `rest`, and avoid references to `rewrite-resolves-globally` in your deploy/ml-config.xml file.
+
+- v1.7.0 or less (provided you can avoid anything `rest` related)
+
+### MarkLogic 4
+
+TODO
