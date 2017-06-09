@@ -22,13 +22,15 @@ Latest code base contains references to the rest-extension-user role, which was 
 
 - v1.7.0 or less
 
-A few quick tests seem to confirm v1.7.0 to work against MarkLogic 6
+A few quick tests seem to confirm v1.7.0 to work against MarkLogic 6. Self-test runs clean.
 
 ### MarkLogic 5
 
 Despite the fact that MarkLogic 5 does not support REST-api app-servers yet, it seems possible to use v1.7.0 for MarkLogic 5 too. Just don't select app-type `rest`, and avoid references to `rewrite-resolves-globally` in your deploy/ml-config.xml file.
 
 - v1.7.0 or less (provided you can avoid anything `rest` related)
+
+Self-test runs clean.
 
 ### MarkLogic 4
 
