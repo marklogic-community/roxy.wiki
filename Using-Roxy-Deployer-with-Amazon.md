@@ -7,3 +7,5 @@ If you're running MarkLogic on Amazon's EC2, and you have direct access to the h
     ERROR: 
 
 If that happens, make sure the port is open to TCP traffic instead of HTTP. If one of the later error messages asks whether the port is an XCC server, that's likely to be the issue.
+
+In addition you could receive `504 Gateway timeout` messages. In that case consider using `deploy modules --batch=false` or `deploy modules --incremental=yes`.
