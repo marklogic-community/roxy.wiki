@@ -1,7 +1,7 @@
 When building a Roxy MVC or Hybrid app, here's how the MVC pattern is used. 
 
 ## Controllers (/src/app/controllers/)
-Controllers take user inputs, converts them into parameters to model functions. The controller also sends data to the view and can modify the default view or layout to use. Roxy provides [controller helpers](https://github.com/marklogic/roxy/wiki/Controller-Helpers) and request helpers. 
+Controllers take user inputs, converts them into parameters to model functions. The controller also sends data to the view and can modify the default view or layout to use. Roxy provides [controller helpers](https://github.com/marklogic/roxy/wiki/MVC:-Controller-Helpers) and request helpers. 
 
 Roxy controllers should generally be very thin: convert the HTTP parameters to model function parameters, and use ch:add-value() to send model function results to the view and layout. 
 ## Models (/src/app/models/)
@@ -13,17 +13,17 @@ An application will often need to respond to the same requests using different f
 
 Roxy finds the right view for a request using a convention. Consider a URL: /tag/add.json. Roxy will call the add() function of the tag controller (/app/controllers/tag.xqy), and then call the JSON view: /app/views/tag/add.json.xqy. Using the scaffolding feature will create the view for you. 
 
-If you want to use a different view file, call the ch:use-view() function described in [Controller Helpers](https://github.com/marklogic/roxy/wiki/Controller-Helpers) from your controller function. 
+If you want to use a different view file, call the ch:use-view() function described in [Controller Helpers](https://github.com/marklogic/roxy/wiki/MVC:-Controller-Helpers) from your controller function. 
 
 ### Layouts (/src/app/views/layouts/)
 Applications frequently have parts of their user interface that stay the same across most of the application. For instance, the header and footer may stay basically constant, while the content between them is different on every page. The constant parts are the layout; the changing parts are the view. 
 
-You can set the default layout for your application by specifying the [default layout option](https://github.com/marklogic/roxy/wiki/Overriding-Roxy-Options). 
+You can set the default layout for your application by specifying the [default layout option](https://github.com/marklogic/roxy/wiki/MVC:-Overriding-Roxy-Options). 
 
-You might be able to use a single layout for your entire application, but sometimes you'll want more than one. You can override the default in a controller function by calling [ch:use-layout()](https://github.com/marklogic/roxy/wiki/Controller-Helpers). 
+You might be able to use a single layout for your entire application, but sometimes you'll want more than one. You can override the default in a controller function by calling [ch:use-layout()](https://github.com/marklogic/roxy/wiki/MVC:-Controller-Helpers). 
 
 ### Helpers (/src/app/views/helpers/)
 This directory provides a home for reusable presentation-layer code. When you have a feature that appears on multiple pages, abstract it out and put it in a helper library. 
 
 ## Flow of Information
-[See how information is passed among the layers](https://github.com/marklogic/roxy/wiki/Information-Flow).
+[See how information is passed among the layers](https://github.com/marklogic/roxy/wiki/MVC:-Information-Flow).
