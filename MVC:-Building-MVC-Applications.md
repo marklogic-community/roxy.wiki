@@ -5,9 +5,9 @@ Controllers take user inputs, converts them into parameters to model functions. 
 
 Roxy controllers should generally be very thin: convert the HTTP parameters to model function parameters, and use ch:add-value() to send model function results to the view and layout. 
 ## Models (/src/app/models/)
-In an XML-based, document-oriented database like MarkLogic, the in-memory data structures and the way the data are stored are basically the same, so the impedance mismatch isn't a problem. Here, your models encapsulate related functionality. These library modules will be very much like the ones you use in other applications; in fact, you may be able to reuse code from other projects by putting it here. 
+In a document-oriented database like MarkLogic, the in-memory data structures and the way the data are stored are basically the same, so the impedance mismatch isn't a problem. Here, your models encapsulate related functionality. These library modules will be very much like the ones you use in other applications; in fact, you may be able to reuse code from other projects by putting it here. 
 
-Models consist of database interaction and business logic code. When considering whether to put something in a model or in a view/layout, ask yourself whether you would need it regardless of the request format (HTML, XML, JSON, text). If the answer is yes, it probably goes here in the model. If the answer is no, it probably belongs in the view code for the format where it is needed. 
+Models consist of code for database interaction and business logic. When considering whether to put something in a model or in a view/layout, ask yourself whether you would need it regardless of the request format (HTML, XML, JSON, text). If the answer is yes, it probably goes here in the model. If the answer is no, it probably belongs in the view code for the format where it is needed. 
 ## Views (/src/app/views/)
 An application will often need to respond to the same requests using different formats. By using views (and layouts), database interaction and business rules are separated from the presentation layer, so results can be returned as HTML, XML, JSON, or whatever format is needed. Roxy provides view helpers. 
 
