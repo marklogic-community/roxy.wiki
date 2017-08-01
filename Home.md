@@ -15,12 +15,15 @@ The application development portion of the framework provides a Model-View-Contr
 Why yes, [you can use Roxy with MarkLogic's REST API](https://github.com/marklogic/roxy/wiki/Working-with-the-REST-API).
 
 ## Installation
-If you are on a *Nix system then you can download the [Roxy Script](https://raw.github.com/marklogic/roxy/dev/ml) and put it in your executable path.
+If you are on a *Nix system then you can download the [Roxy Script](https://raw.github.com/marklogic/roxy/dev/ml) and put it in your executable path. Note that it should be named "ml" (no extension) and that you need to make it executable (`chmod +x ml`) .
+
+To download the script with curl, you can use this command:
+`curl -o ml https://raw.githubusercontent.com/marklogic/roxy/master/ml`
 
 You can also create an alias to run the script from github directly. This won't work if you are without an internet connection.
 `> alias ml='bash <(curl -s https://raw.github.com/marklogic/roxy/dev/ml)'`
 
-Now you can run the ml command from anywhere on your system.
+With the script placed in your executable path, you can now run the ml command from anywhere on your system.
 
 ## QuickStart
 See the [Quickstart](https://github.com/marklogic/roxy/wiki/Quick-Start) to get started with Roxy. You should be able to have an application up and running in minutes.
