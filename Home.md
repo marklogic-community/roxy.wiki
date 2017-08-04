@@ -7,7 +7,7 @@ Roxy consists of three components:
 
 [Supported MarkLogic versions](https://github.com/marklogic/roxy/wiki/Supported-MarkLogic-versions)
 
-##Overview
+## Overview
 The Roxy framework relies on convention over configuration. It consists of deploy and [unit test](https://github.com/marklogic/roxy/wiki/Unit-Testing) components, as well as an approach for [building applications](https://github.com/marklogic/roxy/wiki/Building-Applications). The build component uses a configuration file that specifies application server and database settings, with a reasonable set of defaults provided as a template. It provides a tool to easily build the configuration, deploy source code and load data to multiple environments. The default files provide targets for local, dev and prod environments. 
 
 The application development portion of the framework provides a Model-View-Controller setup, allowing for well structured applications. The Controllers convert user inputs to values that can be passed to library module functions. The Models encapsulate functionality that relates to some concept in the application (for example, you might have a model library module that contains the functions related to managing users in your application). The Views handle the presentation logic. This separation isolates the business logic, simplifying the writing of unit tests. Isolating presentation layer functionality means that the same endpoint can serve up HTML, XML, or JSON. 
