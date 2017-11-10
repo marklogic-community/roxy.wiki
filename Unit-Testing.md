@@ -149,21 +149,26 @@ There are a couple differences when using SJS to test SJS code. Below is an exam
     var test = require('/test/test-helper.xqy');
     var simple = require('/lib/simple.sjs');
 
-    (function addOnePlusOne() {
+    function addOnePlusOne() {
       var actual = simple.addOne(1);
       return [
         test.assertEqual(2, actual),
         test.assertNotEqual(5, actual)
       ];
-    })();
+    };
 
-    (function addOnePlusTwo() {
+    function addOnePlusTwo() {
       var actual = simple.addOne(2);
-      test.assertEqual(3, actual);
-    })();
+      return test.assertEqual(3, actual);
+    };
+
+    [].concat(
+      addOnePlusOne(),
+      addOnePlusTwo()
+    )
 
 We use `require` to import both the XQuery library module with the testing functions and the SJS module that defines the function we want to test. 
 
 Two things to note: first, wrap your tests in [Immediately Invoked Function Expressions](http://en.wikipedia.org/wiki/Immediately-invoked_function_expression), or else call them explicitly after defining them. Although a function name is not technically necessary in an IIFE, it's useful when looking at the stack trace if a test fails. 
 
-Second, as with XQuery-based tests, you must return the results of the assert functions in order to get test counts. If you use more than one assert with a test, put them in an array. 
+Second, as with XQuery-based tests, you must return the results of the assert functions in order to get test counts. If you use more than one assert with a test, put them in an array. Note that you need a flat array, hence the use of `[].concat`. 
